@@ -1,219 +1,406 @@
 <!DOCTYPE html>
-<html lang="uz">
+<html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#000000">
-<title>Hamster Kombat</title>
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
-<link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Hamster Kombat Clone</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none; /* Matn belgilanishini o'chiradi */
+            -webkit-tap-highlight-color: transparent; /* Telefonda bosganda ko'k rang chiqishini o'chiradi */
+        }
+
+        body {
+            background-color: #000;
+            color: #fff;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Asosiy ilova oynasi */
+        .app-container {
+            width: 100%;
+            max-width: 450px; /* Kompyuterda ochilganda telefon o'lchamida turadi */
+            height: 100%;
+            background: radial-gradient(circle at top, #2a2e3d 0%, #11131a 100%);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        /* Tepa qism (Statistika) */
+        .top-stats {
+            display: flex;
+            justify-content: space-between;
+            padding: 20px 15px 10px;
+            font-size: 12px;
+            color: #a1a5b5;
+        }
+
+        .stat-box {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 8px 12px;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .stat-value {
+            color: #fff;
+            font-weight: bold;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            margin-top: 4px;
+        }
+
+        /* Balans qismi */
+        .balance-section {
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .balance {
+            font-size: 40px;
+            font-weight: 800;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            text-shadow: 0 2px 10px rgba(255, 215, 0, 0.3);
+        }
+
+        .coin-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #fceabb 0%, #f8b500 100%);
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 4px 10px rgba(248, 181, 0, 0.5);
+            border: 2px solid #fff3c4;
+        }
+
+        /* Daraja (Level) qismi */
+        .level-section {
+            padding: 15px 30px;
+            margin-top: 10px;
+        }
+
+        .level-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: #a1a5b5;
+            margin-bottom: 5px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            width: 20%;
+            height: 100%;
+            background: #4ade80;
+            border-radius: 4px;
+            box-shadow: 0 0 10px #4ade80;
+        }
+
+        /* Hamster va Bosish qismi */
+        .tap-area {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .hamster-circle {
+            width: 260px;
+            height: 260px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(76, 90, 143, 0.5) 0%, rgba(17, 19, 26, 0) 70%);
+            border: 4px solid rgba(76, 90, 143, 0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: transform 0.1s ease;
+            box-shadow: 0 0 40px rgba(76, 90, 143, 0.4), inset 0 0 20px rgba(76, 90, 143, 0.4);
+        }
+
+        .hamster-circle:active {
+            transform: scale(0.95);
+        }
+
+        .hamster-img {
+            width: 200px;
+            height: auto;
+            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.5));
+        }
+
+        /* Yon tomondagi Boost tugmalari */
+        .boost-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 60px;
+            height: 70px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .boost-left { left: 10px; }
+        .boost-right { right: 10px; }
+
+        .boost-text {
+            font-size: 10px;
+            margin-top: 5px;
+            color: #a1a5b5;
+        }
+
+        /* Energiya */
+        .energy-section {
+            text-align: center;
+            font-size: 16px;
+            color: #facc15;
+            font-weight: bold;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* Pastki menyu */
+        .bottom-nav {
+            display: flex;
+            justify-content: space-between;
+            background: rgba(0, 0, 0, 0.4);
+            padding: 15px 10px;
+            border-top-left-radius: 20px;
+            border-top-right-radius: 20px;
+            backdrop-filter: blur(10px);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .nav-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 12px;
+            color: #a1a5b5;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .nav-item.active {
+            color: #fff;
+        }
+
+        .nav-icon {
+            font-size: 20px;
+        }
+
+        /* Animatsiya uchun stil */
+        .floating-text {
+            position: absolute;
+            color: #facc15;
+            font-size: 24px;
+            font-weight: bold;
+            pointer-events: none;
+            animation: floatUp 0.8s ease-out forwards;
+            z-index: 100;
+        }
+
+        @keyframes floatUp {
+            0% { opacity: 1; transform: translateY(0) scale(1); }
+            100% { opacity: 0; transform: translateY(-100px) scale(1.5); }
+        }
+
+        /* Sozlamalar tugmasi */
+        .settings-btn {
+            position: absolute;
+            bottom: 90px;
+            left: 15px;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 20px;
+            cursor: pointer;
+        }
+    </style>
 </head>
 <body>
-<div id="app">
 
-  <header id="topbar">
-    <div class="league" id="league-btn">
-      <span id="league-icon">🥉</span>
-      <div class="league-info">
-        <div id="league-name">Bronze</div>
-        <div class="league-sub">+<span id="pph-top">0</span>/soat</div>
-      </div>
-    </div>
-    <button class="settings-btn" id="settings-btn">⚙️</button>
-  </header>
-
-  <main id="screen-exchange" class="screen active">
-    <div id="balance-wrap">
-      <div id="balance">
-        <span class="coin-icon">🪙</span>
-        <span id="balance-value">0</span>
-      </div>
-      <div id="tap-info">+<span id="tap-value">1</span> / tap · <span id="pph-info">+0/soat</span></div>
-    </div>
-
-    <div id="hamster-area">
-      <div id="hamster-wrap">
-        <svg id="hamster-svg" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <radialGradient id="fur" cx="50%" cy="35%" r="70%">
-              <stop offset="0%" stop-color="#f9d56e"/>
-              <stop offset="60%" stop-color="#e8b04a"/>
-              <stop offset="100%" stop-color="#b8822c"/>
-            </radialGradient>
-            <radialGradient id="belly" cx="50%" cy="50%" r="60%">
-              <stop offset="0%" stop-color="#fff4d6"/>
-              <stop offset="100%" stop-color="#f3d896"/>
-            </radialGradient>
-            <radialGradient id="glow" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#ffd700" stop-opacity="0.7"/>
-              <stop offset="100%" stop-color="#ffd700" stop-opacity="0"/>
-            </radialGradient>
-          </defs>
-          <circle cx="120" cy="120" r="115" fill="url(#glow)"/>
-          <ellipse cx="62" cy="62" rx="28" ry="30" fill="#e8b04a" stroke="#8a5c1a" stroke-width="2"/>
-          <ellipse cx="62" cy="62" rx="14" ry="16" fill="#f5c0b8"/>
-          <ellipse cx="178" cy="62" rx="28" ry="30" fill="#e8b04a" stroke="#8a5c1a" stroke-width="2"/>
-          <ellipse cx="178" cy="62" rx="14" ry="16" fill="#f5c0b8"/>
-          <ellipse cx="120" cy="130" rx="88" ry="82" fill="url(#fur)" stroke="#8a5c1a" stroke-width="3"/>
-          <ellipse cx="120" cy="150" rx="55" ry="50" fill="url(#belly)"/>
-          <ellipse cx="90" cy="115" rx="13" ry="16" fill="#1a1a1a"/>
-          <ellipse cx="150" cy="115" rx="13" ry="16" fill="#1a1a1a"/>
-          <circle cx="93" cy="110" r="5" fill="#fff"/>
-          <circle cx="153" cy="110" r="5" fill="#fff"/>
-          <ellipse cx="120" cy="150" rx="10" ry="8" fill="#f5a0a0"/>
-          <path d="M112 168 Q120 178 128 168" stroke="#5a3a10" stroke-width="3" fill="none" stroke-linecap="round"/>
-          <line x1="70" y1="150" x2="50" y2="145" stroke="#5a3a10" stroke-width="2" stroke-linecap="round"/>
-          <line x1="70" y1="158" x2="50" y2="160" stroke="#5a3a10" stroke-width="2" stroke-linecap="round"/>
-          <line x1="170" y1="150" x2="190" y2="145" stroke="#5a3a10" stroke-width="2" stroke-linecap="round"/>
-          <line x1="170" y1="158" x2="190" y2="160" stroke="#5a3a10" stroke-width="2" stroke-linecap="round"/>
-          <circle cx="72" cy="140" r="9" fill="#ffb8a8" opacity="0.6"/>
-          <circle cx="168" cy="140" r="9" fill="#ffb8a8" opacity="0.6"/>
-        </svg>
-      </div>
-      <div id="tap-floats"></div>
-      <div id="turbo-badge" class="hidden">⚡ TURBO x5</div>
-    </div>
-
-    <div id="energy-wrap">
-      <div id="energy-text">⚡ <b id="energy-cur">1000</b> / <span id="energy-max">1000</span></div>
-      <div id="energy-bar"><div id="energy-fill"></div></div>
-    </div>
-
-    <div id="cipher-toggle-wrap">
-      <button id="cipher-toggle" class="cipher-btn">🔐 Daily Cipher Mode</button>
-    </div>
-    <div id="cipher-panel" class="hidden">
-      <div class="cipher-title">Morse bilan so'z yozing</div>
-      <div id="cipher-display">
-        <div id="cipher-word">_</div>
-        <div id="cipher-morse">• — · · ·</div>
-      </div>
-      <div class="cipher-hint">Qisqa tap = •, uzun bosish = —</div>
-      <div class="cipher-buttons">
-        <button id="cipher-submit">Tekshirish</button>
-        <button id="cipher-clear">Tozalash</button>
-      </div>
-      <div id="cipher-result"></div>
-    </div>
-  </main>
-
-  <section id="screen-mine" class="screen">
-    <div class="screen-header"><h2>🏦 Mine</h2></div>
-    <div class="cat-tabs" id="cat-tabs">
-      <button class="cat-btn active" data-cat="Markets">Markets</button>
-      <button class="cat-btn" data-cat="PR&Team">PR&Team</button>
-      <button class="cat-btn" data-cat="Legal">Legal</button>
-      <button class="cat-btn" data-cat="Specials">Specials</button>
-    </div>
-    <div id="cards-grid"></div>
-  </section>
-
-  <section id="screen-boosts" class="screen">
-    <div class="screen-header"><h2>⚡ Boosts</h2></div>
-    <div class="boost-card">
-      <div class="boost-row">
-        <div class="boost-icon">⚡</div>
-        <div class="boost-info">
-          <div class="boost-name">Full Energy</div>
-          <div class="boost-desc">Energiyani to'liq to'ldirish</div>
+    <div class="app-container">
+        
+        <!-- Tepa qism -->
+        <div class="top-stats">
+            <div class="stat-box">
+                Прибыль за тап
+                <div class="stat-value"><span class="coin-icon" style="width:14px;height:14px;border-width:1px;"></span> +1</div>
+            </div>
+            <div class="stat-box">
+                Прибыль в сек.
+                <div class="stat-value"><span class="coin-icon" style="width:14px;height:14px;border-width:1px;"></span> 0</div>
+            </div>
         </div>
-        <div class="boost-uses" id="fe-uses">6/6</div>
-      </div>
-      <button class="boost-btn" id="fe-btn">Ishlatish</button>
-    </div>
-    <div class="boost-card">
-      <div class="boost-row">
-        <div class="boost-icon">🚀</div>
-        <div class="boost-info">
-          <div class="boost-name">Turbo</div>
-          <div class="boost-desc">20s davomida 5x tap</div>
+
+        <!-- Balans -->
+        <div class="balance-section">
+            <div class="balance">
+                <span class="coin-icon"></span>
+                <span id="coin-count">292</span>
+            </div>
         </div>
-        <div class="boost-uses" id="tb-uses">3/3</div>
-      </div>
-      <button class="boost-btn" id="tb-btn">Ishlatish</button>
-    </div>
-    <div class="boost-card">
-      <div class="boost-row">
-        <div class="boost-icon">👆</div>
-        <div class="boost-info">
-          <div class="boost-name">Multitap</div>
-          <div class="boost-desc">Har tap uchun +1 tanga</div>
+
+        <!-- Daraja -->
+        <div class="level-section">
+            <div class="level-info">
+                <span>Второй</span>
+                <span>Уровни: 2/10</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill"></div>
+            </div>
         </div>
-        <div class="boost-lvl">Lv <span id="mt-lvl">1</span></div>
-      </div>
-      <button class="boost-btn gold" id="mt-btn">Sotib olish · <span id="mt-cost">1000</span></button>
-    </div>
-    <div class="boost-card">
-      <div class="boost-row">
-        <div class="boost-icon">🔋</div>
-        <div class="boost-info">
-          <div class="boost-name">Energy Limit</div>
-          <div class="boost-desc">Maks. energiya +500</div>
+
+        <!-- Hamster qismi -->
+        <div class="tap-area">
+            <div class="boost-btn boost-left">
+                ✋
+                <div class="boost-text">x2</div>
+            </div>
+
+            <!-- O'zingizning hamster rasmingizni qo'yishingiz mumkin (src qismiga link) -->
+            <div class="hamster-circle" id="hamster">
+                <img class="hamster-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Hamster_%28PSF%29.png/240px-Hamster_%28PSF%29.png" alt="Hamster">
+            </div>
+
+            <div class="boost-btn boost-right">
+                ⛏️
+                <div class="boost-text">x2</div>
+            </div>
         </div>
-        <div class="boost-lvl">Lv <span id="el-lvl">1</span></div>
-      </div>
-      <button class="boost-btn gold" id="el-btn">Sotib olish · <span id="el-cost">2000</span></button>
+
+        <!-- Energiya -->
+        <div class="energy-section">
+            ⚡ <span id="energy-count">30</span> / 100
+        </div>
+
+        <!-- Sozlamalar -->
+        <div class="settings-btn">⚙️</div>
+
+        <!-- Pastki Menyu -->
+        <div class="bottom-nav">
+            <div class="nav-item">
+                <div class="nav-icon">👆</div>
+                Доход за тап
+            </div>
+            <div class="nav-item">
+                <div class="nav-icon">📈</div>
+                Доход в сек.
+            </div>
+            <div class="nav-item">
+                <div class="nav-icon">🎁</div>
+                Аирдроп
+            </div>
+        </div>
+
     </div>
-  </section>
 
-  <section id="screen-earn" class="screen">
-    <div class="screen-header"><h2>💰 Earn</h2></div>
-    <div class="daily-card">
-      <div class="daily-title">📅 Kunlik mukofot</div>
-      <div class="daily-grid" id="daily-grid"></div>
-      <button class="primary-btn" id="daily-btn">Bugungi mukofotni olish</button>
-    </div>
-    <div class="tasks-section">
-      <h3>Vazifalar</h3>
-      <div id="tasks-list"></div>
-    </div>
-  </section>
+    <script>
+        // O'yin o'zgaruvchilari
+        let coins = parseInt(localStorage.getItem('hamster_coins')) || 292;
+        let energy = parseInt(localStorage.getItem('hamster_energy')) || 30;
+        const maxEnergy = 100;
+        const tapPower = 1;
 
-  <section id="screen-friends" class="screen">
-    <div class="screen-header"><h2>🤝 Friends</h2></div>
-    <div class="friends-card">
-      <div class="friends-title">Do'stlarni taklif qiling</div>
-      <div class="friends-count">Sizning referallaringiz: <b id="ref-count">0</b></div>
-      <div class="friends-bonus">Har bir do'st uchun: <b>+5000 🪙</b></div>
-      <div class="referral-box">
-        <input type="text" id="ref-link" readonly>
-        <button id="copy-ref">📋</button>
-      </div>
-      <button class="primary-btn" id="share-ref">Do'stga yuborish</button>
-    </div>
-  </section>
+        // HTML elementlarini olish
+        const coinElement = document.getElementById('coin-count');
+        const energyElement = document.getElementById('energy-count');
+        const hamster = document.getElementById('hamster');
 
-  <nav id="bottom-nav">
-    <button class="nav-btn active" data-screen="exchange">
-      <span class="nav-icon">🐹</span><span class="nav-label">Exchange</span>
-    </button>
-    <button class="nav-btn" data-screen="mine">
-      <span class="nav-icon">🏦</span><span class="nav-label">Mine</span>
-    </button>
-    <button class="nav-btn" data-screen="boosts">
-      <span class="nav-icon">⚡</span><span class="nav-label">Boosts</span>
-    </button>
-    <button class="nav-btn" data-screen="earn">
-      <span class="nav-icon">💰</span><span class="nav-label">Earn</span>
-    </button>
-    <button class="nav-btn" data-screen="friends">
-      <span class="nav-icon">🤝</span><span class="nav-label">Friends</span>
-    </button>
-  </nav>
+        // Boshlang'ich qiymatlarni ekranga chiqarish
+        function updateUI() {
+            coinElement.innerText = coins;
+            energyElement.innerText = energy;
+        }
+        updateUI();
 
-  <div id="toast" class="hidden"></div>
+        // Hamsterni bosish eventi
+        hamster.addEventListener('pointerdown', (e) => {
+            if (energy > 0) {
+                // Qiymatlarni o'zgartirish
+                coins += tapPower;
+                energy -= 1;
+                
+                // Ekranni yangilash
+                updateUI();
 
-  <div id="modal" class="hidden">
-    <div class="modal-content">
-      <div id="modal-body"></div>
-      <button class="modal-close" id="modal-close">Yopish</button>
-    </div>
-  </div>
+                // Ma'lumotlarni brauzer xotirasiga saqlash (yangilanganda o'chib ketmasligi uchun)
+                localStorage.setItem('hamster_coins', coins);
+                localStorage.setItem('hamster_energy', energy);
 
-</div>
+                // Vizual effekt (+1 chiqishi)
+                createFloatingText(e.clientX, e.clientY);
+            } else {
+                // Energiya tugaganda
+                alert("Энергия закончилась! (Energiya tugadi!)");
+            }
+        });
 
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="app.js"></script>
+        // +1 yozuvi chiqib yuqoriga qarab uchish animatsiyasi
+        function createFloatingText(x, y) {
+            const div = document.createElement('div');
+            div.innerText = "+1";
+            div.className = 'floating-text';
+            div.style.left = (x - 10) + 'px';
+            div.style.top = (y - 30) + 'px';
+            
+            document.body.appendChild(div);
+
+            // Animatsiya tugagach elementni o'chirish
+            setTimeout(() => {
+                div.remove();
+            }, 800);
+        }
+
+        // Har 3 sekundda energiya tiklanadi (Test uchun qulaylik)
+        setInterval(() => {
+            if (energy < maxEnergy) {
+                energy += 1;
+                updateUI();
+                localStorage.setItem('hamster_energy', energy);
+            }
+        }, 3000);
+
+    </script>
 </body>
 </html>
