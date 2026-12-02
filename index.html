@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Hamster Market Clone</title>
+    <title>Hamster O'yini</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
 
@@ -35,15 +35,17 @@
             position: relative;
         }
 
+        /* Bo'limlar (Oynalar) */
         .view {
             display: none;
             flex: 1;
             flex-direction: column;
             overflow-y: auto;
-            padding-bottom: 80px;
+            padding-bottom: 90px;
         }
         .view.active { display: flex; }
 
+        /* Tepa qism */
         .top-stats {
             display: flex;
             justify-content: space-between;
@@ -56,6 +58,7 @@
             padding: 8px 15px;
             border-radius: 12px;
             border: 1px solid rgba(255, 255, 255, 0.05);
+            text-align: center;
         }
         .stat-value {
             color: #fff;
@@ -64,6 +67,7 @@
             margin-top: 4px;
         }
 
+        /* Balans */
         .balance-section { text-align: center; margin-top: 10px; }
         .balance {
             font-size: 48px;
@@ -83,6 +87,7 @@
             border: 2px solid #FFF8DC;
         }
 
+        /* Daraja */
         .level-section { padding: 15px 40px; }
         .level-info {
             display: flex; justify-content: space-between;
@@ -98,6 +103,7 @@
             border-radius: 4px; box-shadow: 0 0 10px #4ade80;
         }
 
+        /* Hamster qismi */
         .tap-area {
             flex: 1; display: flex; justify-content: center; align-items: center; position: relative;
         }
@@ -129,6 +135,7 @@
             text-align: center; font-size: 18px; font-weight: 800; margin-bottom: 20px; color: #facc15;
         }
 
+        /* Mine (Shaxta) */
         .mine-container { padding: 20px; }
         .mine-card {
             background: rgba(255,255,255,0.05); border-radius: 15px; padding: 15px;
@@ -141,8 +148,8 @@
             background: #4ade80; color: #000; border: none; padding: 10px 15px;
             border-radius: 10px; font-weight: bold; cursor: pointer;
         }
-        .buy-btn:disabled { background: #333; color: #666; }
 
+        /* Friends (Do'stlar) */
         .friends-container { padding: 20px; text-align: center; }
         .invite-btn {
             background: #3b82f6; color: #fff; border: none; padding: 15px; width: 100%;
@@ -153,6 +160,7 @@
             background: rgba(255,255,255,0.05); padding: 15px; border-radius: 10px; margin-bottom: 10px;
         }
 
+        /* Promo va Admin */
         .promo-container { padding: 20px; text-align: center; }
         .promo-input {
             width: 100%; padding: 15px; border-radius: 10px;
@@ -175,60 +183,90 @@
         }
         .admin-btn.add { background: #4ade80; color: #000; }
         .admin-btn.blue { background: #3b82f6; color: #fff; }
+        .admin-btn.dark { background: #333; color: #4ade80; border: 1px solid #4ade80; font-family: monospace; font-size: 16px;}
 
+        /* Pastki Menyu */
         .bottom-nav {
             position: absolute; bottom: 0; width: 100%;
             display: flex; justify-content: space-around;
-            background: rgba(20, 22, 30, 0.95); padding: 15px 5px;
+            background: rgba(20, 22, 30, 0.98);
+            padding: 15px 5px;
             border-top-left-radius: 20px; border-top-right-radius: 20px;
             backdrop-filter: blur(10px); border-top: 1px solid rgba(255, 255, 255, 0.05);
+            z-index: 999;
         }
         .nav-item {
             display: flex; flex-direction: column; align-items: center;
             font-size: 11px; color: #6b7280; cursor: pointer; gap: 5px;
+            padding: 5px 10px; border-radius: 10px; transition: all 0.2s;
         }
-        .nav-item.active { color: #fff; }
+        .nav-item.active { color: #fff; background: rgba(255,255,255,0.1); }
         .nav-icon { font-size: 22px; }
 
+        /* Animatsiya */
         .floating-text {
             position: absolute; color: #facc15; font-size: 28px; font-weight: 900;
             pointer-events: none; animation: floatUp 0.8s ease-out forwards;
+            z-index: 1000;
         }
         @keyframes floatUp {
             0% { opacity: 1; transform: translateY(0) scale(1); }
             100% { opacity: 0; transform: translateY(-80px) scale(1.2); }
         }
+
+        /* ================= KODNI KO'RISH MODAL OYNASI ================= */
+        .code-modal {
+            display: none;
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 10000;
+            flex-direction: column;
+            padding: 20px;
+        }
+        .code-modal.active { display: flex; }
+        
+        .code-header {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 15px; border-bottom: 1px solid #333; padding-bottom: 10px;
+        }
+        .code-title { color: #4ade80; font-family: monospace; font-size: 16px; font-weight: bold; }
+        .close-code-btn {
+            background: #ef4444; color: #fff; border: none;
+            padding: 8px 15px; border-radius: 5px; font-weight: bold; cursor: pointer;
+        }
+        .code-content {
+            flex: 1; overflow-y: auto; background: #0a0a0a;
+            border: 1px solid #333; border-radius: 8px; padding: 15px;
+        }
+        .code-content pre {
+            color: #4ade80; font-family: monospace; font-size: 12px;
+            white-space: pre-wrap; word-wrap: break-word; line-height: 1.5;
+        }
+        /* Keshni tozalash uchun scrollbar dizayni */
+        .code-content::-webkit-scrollbar { width: 8px; }
+        .code-content::-webkit-scrollbar-track { background: #0a0a0a; }
+        .code-content::-webkit-scrollbar-thumb { background: #4ade80; border-radius: 4px; }
+
     </style>
 </head>
 <body>
 
     <div class="app-container">
         
-        <!-- 1. TAP BO'LIMI -->
+        <!-- 1. BOSISH BO'LIMI -->
         <div class="view active" id="view-tap">
             <div class="top-stats">
-                <div class="stat-box">
-                    Прибыль за тап
-                    <div class="stat-value" id="stat-tap">+1</div>
-                </div>
-                <div class="stat-box">
-                    Прибыль в сек.
-                    <div class="stat-value" id="stat-passive">+0</div>
-                </div>
+                <div class="stat-box">Har bosishga<div class="stat-value" id="stat-tap">+1</div></div>
+                <div class="stat-box">Sekundiga<div class="stat-value" id="stat-passive">+0</div></div>
             </div>
-
             <div class="balance-section">
-                <div class="balance">
-                    <span class="coin-icon"></span>
-                    <span id="coin-count">292</span>
-                </div>
+                <div class="balance"><span class="coin-icon"></span><span id="coin-count">292</span></div>
             </div>
-
             <div class="level-section">
-                <div class="level-info"><span>Второй</span><span>Уровни: 2/10</span></div>
+                <div class="level-info"><span>Ikkinchi daraja</span><span>Darajalar: 2/10</span></div>
                 <div class="progress-bar"><div class="progress-fill"></div></div>
             </div>
-
             <div class="tap-area">
                 <div class="boost-btn boost-left">👆<div class="boost-text">x2</div></div>
                 <div class="hamster-circle" id="hamster">
@@ -251,44 +289,43 @@
                 </div>
                 <div class="boost-btn boost-right">⛏️<div class="boost-text">x2</div></div>
             </div>
-
             <div class="energy-section">⚡ <span id="energy-count">30</span> / <span id="max-energy">100</span></div>
         </div>
 
-        <!-- 2. MINE BO'LIMI -->
+        <!-- 2. SHAXTA BO'LIMI -->
         <div class="view" id="view-mine">
-            <div class="top-stats" style="justify-content: center; font-size: 18px; font-weight: bold; color: #fff;">⛏️ Шахта (Mine)</div>
+            <div class="top-stats" style="justify-content: center; font-size: 18px; font-weight: bold; color: #fff; margin-top: 10px;">⛏️ Shaxta</div>
             <div class="mine-container">
                 <div class="mine-card">
-                    <div class="mine-info"><h3>Multi-tap</h3><p>Har bosishda +1 tanga</p></div>
+                    <div class="mine-info"><h3>Ko'p bosish</h3><p>Har bosishda +1 tanga</p></div>
                     <button class="buy-btn" onclick="upgradeTap()">Sotib olish (1000)</button>
                 </div>
                 <div class="mine-card">
-                    <div class="mine-info"><h3>Energy Limit</h3><p>Maksimal energiya +50</p></div>
+                    <div class="mine-info"><h3>Energiya chegarasi</h3><p>Maksimal energiya +50</p></div>
                     <button class="buy-btn" onclick="upgradeEnergy()">Sotib olish (2000)</button>
                 </div>
                 <div class="mine-card">
-                    <div class="mine-info"><h3>Auto-bot</h3><p>Passiv daromad +1/sek</p></div>
+                    <div class="mine-info"><h3>Avto-bot</h3><p>Passiv daromad +1/sek</p></div>
                     <button class="buy-btn" onclick="upgradePassive()">Sotib olish (5000)</button>
                 </div>
             </div>
         </div>
 
-        <!-- 3. FRIENDS BO'LIMI -->
+        <!-- 3. DO'STLAR BO'LIMI -->
         <div class="view" id="view-friends">
-            <div class="top-stats" style="justify-content: center; font-size: 18px; font-weight: bold; color: #fff;">👥 Друзья (Do'stlar)</div>
+            <div class="top-stats" style="justify-content: center; font-size: 18px; font-weight: bold; color: #fff; margin-top: 10px;">👥 Do'stlar</div>
             <div class="friends-container">
                 <h3>Sizning do'stlaringiz: 2</h3>
                 <p style="color: #8b92a5; margin-top: 10px;">Har bir do'st uchun 5000 tanga oling!</p>
                 <button class="invite-btn" onclick="alert('Havola nusxalandi! Do\'stlaringizga yuboring.')">Do'stni taklif qilish</button>
-                <div class="friend-item"><span>Ali (Bronze)</span><span>+5000 🪙</span></div>
-                <div class="friend-item"><span>Vali (Silver)</span><span>+25000 🪙</span></div>
+                <div class="friend-item"><span>Ali (Bronza)</span><span>+5000 🪙</span></div>
+                <div class="friend-item"><span>Vali (Kumush)</span><span>+25000 🪙</span></div>
             </div>
         </div>
 
-        <!-- 4. PROMO & ADMIN BO'LIMI -->
+        <!-- 4. PROMO VA ADMIN BO'LIMI -->
         <div class="view" id="view-promo">
-            <div class="top-stats" style="justify-content: center; font-size: 18px; font-weight: bold; color: #fff;">🎁 Promo & Admin</div>
+            <div class="top-stats" style="justify-content: center; font-size: 18px; font-weight: bold; color: #fff; margin-top: 10px;">🎁 Promo va Admin</div>
             <div class="promo-container">
                 <input type="text" class="promo-input" id="promoInput" placeholder="Promokodni kiriting...">
                 <button class="promo-btn" onclick="checkPromo()">Tekshirish</button>
@@ -302,11 +339,14 @@
                     <button class="admin-btn add" onclick="adminAddMoney(10000)">+10,000 Tanga Qo'shish</button>
                     <button class="admin-btn" onclick="adminRemoveMoney(50000)">-50,000 Tanga Ayirish</button>
 
+                    <!-- KODNI KO'RISH TUGMASI -->
+                    <button class="admin-btn dark" onclick="openCodeModal()">💻 O'yin Kodini Ko'rish</button>
+
                     <!-- Promokodni o'zgartirish qismi -->
                     <div style="margin-top: 20px; border-top: 1px solid #ef4444; padding-top: 15px;">
-                        <p style="font-size: 12px; color: #facc15; margin-bottom: 10px; text-align: center; font-weight: bold;">Promokodni almashtirish</p>
-                        <input type="text" id="oldCodeInput" class="promo-input" placeholder="Eski promokod..." style="margin-bottom: 8px; padding: 10px;">
-                        <input type="text" id="newCodeInput" class="promo-input" placeholder="Yangi promokod..." style="margin-bottom: 8px; padding: 10px;">
+                        <p style="font-size: 12px; color: #facc15; margin-bottom: 10px; text-align: center; font-weight: bold;">Admin kodini almashtirish</p>
+                        <input type="text" id="oldCodeInput" class="promo-input" placeholder="Eski kod..." style="margin-bottom: 8px; padding: 10px;">
+                        <input type="text" id="newCodeInput" class="promo-input" placeholder="Yangi kod..." style="margin-bottom: 8px; padding: 10px;">
                         <button class="admin-btn blue" onclick="changeAdminCode()">Kodni O'zgartirish</button>
                     </div>
                 </div>
@@ -315,11 +355,23 @@
 
         <!-- Pastki Menyu -->
         <div class="bottom-nav">
-            <div class="nav-item active" onclick="switchTab('tap', this)"><div class="nav-icon">👆</div> Tap</div>
-            <div class="nav-item" onclick="switchTab('mine', this)"><div class="nav-icon">⛏️</div> Mine</div>
-            <div class="nav-item" onclick="switchTab('friends', this)"><div class="nav-icon">👥</div> Friends</div>
+            <div class="nav-item active" onclick="switchTab('tap', this)"><div class="nav-icon">👆</div> Bosish</div>
+            <div class="nav-item" onclick="switchTab('mine', this)"><div class="nav-icon">⛏️</div> Shaxta</div>
+            <div class="nav-item" onclick="switchTab('friends', this)"><div class="nav-icon">👥</div> Do'stlar</div>
             <div class="nav-item" onclick="switchTab('promo', this)"><div class="nav-icon">🎁</div> Promo</div>
         </div>
+
+        <!-- ================= KODNI KO'RISH MODAL OYNASI (MAXSUS) ================= -->
+        <div class="code-modal" id="codeModal">
+            <div class="code-header">
+                <div class="code-title">root@hamster:~# cat source_code.html</div>
+                <button class="close-code-btn" onclick="closeCodeModal()">Yopish ✖</button>
+            </div>
+            <div class="code-content">
+                <pre id="codeText">Yuklanmoqda...</pre>
+            </div>
+        </div>
+
     </div>
 
     <script>
@@ -332,7 +384,6 @@
             tapPower: parseInt(localStorage.getItem('hk_tapPower')) || 1,
             passive: parseInt(localStorage.getItem('hk_passive')) || 0,
             isAdmin: localStorage.getItem('hk_isAdmin') === 'true',
-            // ADMIN KODINI SAQLASH (Agar oldin o'zgartirilgan bo'lsa, o'shani oladi, aks holda ADMIN2024)
             adminCode: localStorage.getItem('hk_adminCode') || 'ADMIN2024' 
         };
 
@@ -355,17 +406,15 @@
                 adminPanel.style.display = 'block';
             }
 
-            // Barcha ma'lumotlarni xotiraga saqlash
             localStorage.setItem('hk_coins', state.coins);
             localStorage.setItem('hk_energy', state.energy);
             localStorage.setItem('hk_maxEnergy', state.maxEnergy);
             localStorage.setItem('hk_tapPower', state.tapPower);
             localStorage.setItem('hk_passive', state.passive);
             localStorage.setItem('hk_isAdmin', state.isAdmin);
-            localStorage.setItem('hk_adminCode', state.adminCode); // Yangi admin kodini saqlash
+            localStorage.setItem('hk_adminCode', state.adminCode);
         }
 
-        // Hamsterni bosish
         hamsterEl.addEventListener('pointerdown', (e) => {
             if (state.energy >= state.tapPower) {
                 state.coins += state.tapPower;
@@ -383,76 +432,12 @@
             div.innerText = text;
             div.className = 'floating-text';
             div.style.left = (x - 15) + 'px';
-            div.style.top = (y - 40) + 'px';
-            document.body.appendChild(div);
-            setTimeout(() => div.remove(), 800);
-        }
-
-        // Energiya va Passiv daromad
-        setInterval(() => {
-            if (state.energy < state.maxEnergy) {
-                state.energy += 1;
-                updateUI();
-            }
-        }, 1000);
-
-        setInterval(() => {
-            if (state.passive > 0) {
-                state.coins += state.passive;
-                updateUI();
-            }
-        }, 1000);
-
-        // Tablarni almashtirish
-        function switchTab(tabName, element) {
-            document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-            document.getElementById('view-' + tabName).classList.add('active');
-            element.classList.add('active');
-        }
-
-        // ================= PROMO VA ADMIN =================
-        
-        function checkPromo() {
-            const input = document.getElementById('promoInput').value.trim().toUpperCase();
-            
-            // Tekshirish state.adminCode orqali bo'ladi (dinamik)
-            if (input === state.adminCode) {
-                state.isAdmin = true;
-                updateUI();
-                alert("Tabriklaymiz! Siz ADMIN bo'ldingiz! 👑");
-                document.getElementById('promoInput').value = '';
-            } else if (input === 'HAMSTER') {
-                state.coins += 5000;
-                updateUI();
-                alert("Promokod qabul qilindi! +5000 tanga 🎁");
-            } else {
-                alert("Xato promokod! Qaytadan urinib ko'ring.");
-            }
-        }
-
-        function adminAddMoney(amount) {
-            state.coins += amount;
-            updateUI();
-            alert(amount.toLocaleString() + " tanga qo'shildi!");
-        }
-
-        function adminRemoveMoney(amount) {
-            state.coins -= amount;
-            if(state.coins < 0) state.coins = 0;
-            updateUI();
-            alert(amount.toLocaleString() + " tanga ayirildi!");
-        }
-
-        // Promokodni almashtirish funksiyasi
-        function changeAdminCode() {
-            const oldCode = document.getElementById('oldCodeInput').value.trim().toUpperCase();
-            const newCode = document.getElementById('newCodeInput').value.<!DOCTYPE html>
+            div.style.t<!DOCTYPE html>
 <html lang="uz">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Hamster Market Clone</title>
+    <title>Hamster O'yini</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
 
@@ -484,15 +469,17 @@
             position: relative;
         }
 
+        /* Bo'limlar (Oynalar) */
         .view {
             display: none;
             flex: 1;
             flex-direction: column;
             overflow-y: auto;
-            padding-bottom: 80px;
+            padding-bottom: 90px;
         }
         .view.active { display: flex; }
 
+        /* Tepa qism */
         .top-stats {
             display: flex;
             justify-content: space-between;
@@ -505,6 +492,7 @@
             padding: 8px 15px;
             border-radius: 12px;
             border: 1px solid rgba(255, 255, 255, 0.05);
+            text-align: center;
         }
         .stat-value {
             color: #fff;
@@ -513,6 +501,7 @@
             margin-top: 4px;
         }
 
+        /* Balans */
         .balance-section { text-align: center; margin-top: 10px; }
         .balance {
             font-size: 48px;
@@ -532,6 +521,7 @@
             border: 2px solid #FFF8DC;
         }
 
+        /* Daraja */
         .level-section { padding: 15px 40px; }
         .level-info {
             display: flex; justify-content: space-between;
@@ -547,6 +537,7 @@
             border-radius: 4px; box-shadow: 0 0 10px #4ade80;
         }
 
+        /* Hamster qismi */
         .tap-area {
             flex: 1; display: flex; justify-content: center; align-items: center; position: relative;
         }
@@ -578,6 +569,7 @@
             text-align: center; font-size: 18px; font-weight: 800; margin-bottom: 20px; color: #facc15;
         }
 
+        /* Mine (Shaxta) */
         .mine-container { padding: 20px; }
         .mine-card {
             background: rgba(255,255,255,0.05); border-radius: 15px; padding: 15px;
@@ -590,8 +582,8 @@
             background: #4ade80; color: #000; border: none; padding: 10px 15px;
             border-radius: 10px; font-weight: bold; cursor: pointer;
         }
-        .buy-btn:disabled { background: #333; color: #666; }
 
+        /* Friends (Do'stlar) */
         .friends-container { padding: 20px; text-align: center; }
         .invite-btn {
             background: #3b82f6; color: #fff; border: none; padding: 15px; width: 100%;
@@ -602,6 +594,7 @@
             background: rgba(255,255,255,0.05); padding: 15px; border-radius: 10px; margin-bottom: 10px;
         }
 
+        /* Promo va Admin */
         .promo-container { padding: 20px; text-align: center; }
         .promo-input {
             width: 100%; padding: 15px; border-radius: 10px;
@@ -624,60 +617,90 @@
         }
         .admin-btn.add { background: #4ade80; color: #000; }
         .admin-btn.blue { background: #3b82f6; color: #fff; }
+        .admin-btn.dark { background: #333; color: #4ade80; border: 1px solid #4ade80; font-family: monospace; font-size: 16px;}
 
+        /* Pastki Menyu */
         .bottom-nav {
             position: absolute; bottom: 0; width: 100%;
             display: flex; justify-content: space-around;
-            background: rgba(20, 22, 30, 0.95); padding: 15px 5px;
+            background: rgba(20, 22, 30, 0.98);
+            padding: 15px 5px;
             border-top-left-radius: 20px; border-top-right-radius: 20px;
             backdrop-filter: blur(10px); border-top: 1px solid rgba(255, 255, 255, 0.05);
+            z-index: 999;
         }
         .nav-item {
             display: flex; flex-direction: column; align-items: center;
             font-size: 11px; color: #6b7280; cursor: pointer; gap: 5px;
+            padding: 5px 10px; border-radius: 10px; transition: all 0.2s;
         }
-        .nav-item.active { color: #fff; }
+        .nav-item.active { color: #fff; background: rgba(255,255,255,0.1); }
         .nav-icon { font-size: 22px; }
 
+        /* Animatsiya */
         .floating-text {
             position: absolute; color: #facc15; font-size: 28px; font-weight: 900;
             pointer-events: none; animation: floatUp 0.8s ease-out forwards;
+            z-index: 1000;
         }
         @keyframes floatUp {
             0% { opacity: 1; transform: translateY(0) scale(1); }
             100% { opacity: 0; transform: translateY(-80px) scale(1.2); }
         }
+
+        /* ================= KODNI KO'RISH MODAL OYNASI ================= */
+        .code-modal {
+            display: none;
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 10000;
+            flex-direction: column;
+            padding: 20px;
+        }
+        .code-modal.active { display: flex; }
+        
+        .code-header {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 15px; border-bottom: 1px solid #333; padding-bottom: 10px;
+        }
+        .code-title { color: #4ade80; font-family: monospace; font-size: 16px; font-weight: bold; }
+        .close-code-btn {
+            background: #ef4444; color: #fff; border: none;
+            padding: 8px 15px; border-radius: 5px; font-weight: bold; cursor: pointer;
+        }
+        .code-content {
+            flex: 1; overflow-y: auto; background: #0a0a0a;
+            border: 1px solid #333; border-radius: 8px; padding: 15px;
+        }
+        .code-content pre {
+            color: #4ade80; font-family: monospace; font-size: 12px;
+            white-space: pre-wrap; word-wrap: break-word; line-height: 1.5;
+        }
+        /* Keshni tozalash uchun scrollbar dizayni */
+        .code-content::-webkit-scrollbar { width: 8px; }
+        .code-content::-webkit-scrollbar-track { background: #0a0a0a; }
+        .code-content::-webkit-scrollbar-thumb { background: #4ade80; border-radius: 4px; }
+
     </style>
 </head>
 <body>
 
     <div class="app-container">
         
-        <!-- 1. TAP BO'LIMI -->
+        <!-- 1. BOSISH BO'LIMI -->
         <div class="view active" id="view-tap">
             <div class="top-stats">
-                <div class="stat-box">
-                    Прибыль за тап
-                    <div class="stat-value" id="stat-tap">+1</div>
-                </div>
-                <div class="stat-box">
-                    Прибыль в сек.
-                    <div class="stat-value" id="stat-passive">+0</div>
-                </div>
+                <div class="stat-box">Har bosishga<div class="stat-value" id="stat-tap">+1</div></div>
+                <div class="stat-box">Sekundiga<div class="stat-value" id="stat-passive">+0</div></div>
             </div>
-
             <div class="balance-section">
-                <div class="balance">
-                    <span class="coin-icon"></span>
-                    <span id="coin-count">292</span>
-                </div>
+                <div class="balance"><span class="coin-icon"></span><span id="coin-count">292</span></div>
             </div>
-
             <div class="level-section">
-                <div class="level-info"><span>Второй</span><span>Уровни: 2/10</span></div>
+                <div class="level-info"><span>Ikkinchi daraja</span><span>Darajalar: 2/10</span></div>
                 <div class="progress-bar"><div class="progress-fill"></div></div>
             </div>
-
             <div class="tap-area">
                 <div class="boost-btn boost-left">👆<div class="boost-text">x2</div></div>
                 <div class="hamster-circle" id="hamster">
@@ -700,44 +723,43 @@
                 </div>
                 <div class="boost-btn boost-right">⛏️<div class="boost-text">x2</div></div>
             </div>
-
             <div class="energy-section">⚡ <span id="energy-count">30</span> / <span id="max-energy">100</span></div>
         </div>
 
-        <!-- 2. MINE BO'LIMI -->
+        <!-- 2. SHAXTA BO'LIMI -->
         <div class="view" id="view-mine">
-            <div class="top-stats" style="justify-content: center; font-size: 18px; font-weight: bold; color: #fff;">⛏️ Шахта (Mine)</div>
+            <div class="top-stats" style="justify-content: center; font-size: 18px; font-weight: bold; color: #fff; margin-top: 10px;">⛏️ Shaxta</div>
             <div class="mine-container">
                 <div class="mine-card">
-                    <div class="mine-info"><h3>Multi-tap</h3><p>Har bosishda +1 tanga</p></div>
+                    <div class="mine-info"><h3>Ko'p bosish</h3><p>Har bosishda +1 tanga</p></div>
                     <button class="buy-btn" onclick="upgradeTap()">Sotib olish (1000)</button>
                 </div>
                 <div class="mine-card">
-                    <div class="mine-info"><h3>Energy Limit</h3><p>Maksimal energiya +50</p></div>
+                    <div class="mine-info"><h3>Energiya chegarasi</h3><p>Maksimal energiya +50</p></div>
                     <button class="buy-btn" onclick="upgradeEnergy()">Sotib olish (2000)</button>
                 </div>
                 <div class="mine-card">
-                    <div class="mine-info"><h3>Auto-bot</h3><p>Passiv daromad +1/sek</p></div>
+                    <div class="mine-info"><h3>Avto-bot</h3><p>Passiv daromad +1/sek</p></div>
                     <button class="buy-btn" onclick="upgradePassive()">Sotib olish (5000)</button>
                 </div>
             </div>
         </div>
 
-        <!-- 3. FRIENDS BO'LIMI -->
+        <!-- 3. DO'STLAR BO'LIMI -->
         <div class="view" id="view-friends">
-            <div class="top-stats" style="justify-content: center; font-size: 18px; font-weight: bold; color: #fff;">👥 Друзья (Do'stlar)</div>
+            <div class="top-stats" style="justify-content: center; font-size: 18px; font-weight: bold; color: #fff; margin-top: 10px;">👥 Do'stlar</div>
             <div class="friends-container">
                 <h3>Sizning do'stlaringiz: 2</h3>
                 <p style="color: #8b92a5; margin-top: 10px;">Har bir do'st uchun 5000 tanga oling!</p>
                 <button class="invite-btn" onclick="alert('Havola nusxalandi! Do\'stlaringizga yuboring.')">Do'stni taklif qilish</button>
-                <div class="friend-item"><span>Ali (Bronze)</span><span>+5000 🪙</span></div>
-                <div class="friend-item"><span>Vali (Silver)</span><span>+25000 🪙</span></div>
+                <div class="friend-item"><span>Ali (Bronza)</span><span>+5000 🪙</span></div>
+                <div class="friend-item"><span>Vali (Kumush)</span><span>+25000 🪙</span></div>
             </div>
         </div>
 
-        <!-- 4. PROMO & ADMIN BO'LIMI -->
+        <!-- 4. PROMO VA ADMIN BO'LIMI -->
         <div class="view" id="view-promo">
-            <div class="top-stats" style="justify-content: center; font-size: 18px; font-weight: bold; color: #fff;">🎁 Promo & Admin</div>
+            <div class="top-stats" style="justify-content: center; font-size: 18px; font-weight: bold; color: #fff; margin-top: 10px;">🎁 Promo va Admin</div>
             <div class="promo-container">
                 <input type="text" class="promo-input" id="promoInput" placeholder="Promokodni kiriting...">
                 <button class="promo-btn" onclick="checkPromo()">Tekshirish</button>
@@ -751,11 +773,14 @@
                     <button class="admin-btn add" onclick="adminAddMoney(10000)">+10,000 Tanga Qo'shish</button>
                     <button class="admin-btn" onclick="adminRemoveMoney(50000)">-50,000 Tanga Ayirish</button>
 
+                    <!-- KODNI KO'RISH TUGMASI -->
+                    <button class="admin-btn dark" onclick="openCodeModal()">💻 O'yin Kodini Ko'rish</button>
+
                     <!-- Promokodni o'zgartirish qismi -->
                     <div style="margin-top: 20px; border-top: 1px solid #ef4444; padding-top: 15px;">
-                        <p style="font-size: 12px; color: #facc15; margin-bottom: 10px; text-align: center; font-weight: bold;">Promokodni almashtirish</p>
-                        <input type="text" id="oldCodeInput" class="promo-input" placeholder="Eski promokod..." style="margin-bottom: 8px; padding: 10px;">
-                        <input type="text" id="newCodeInput" class="promo-input" placeholder="Yangi promokod..." style="margin-bottom: 8px; padding: 10px;">
+                        <p style="font-size: 12px; color: #facc15; margin-bottom: 10px; text-align: center; font-weight: bold;">Admin kodini almashtirish</p>
+                        <input type="text" id="oldCodeInput" class="promo-input" placeholder="Eski kod..." style="margin-bottom: 8px; padding: 10px;">
+                        <input type="text" id="newCodeInput" class="promo-input" placeholder="Yangi kod..." style="margin-bottom: 8px; padding: 10px;">
                         <button class="admin-btn blue" onclick="changeAdminCode()">Kodni O'zgartirish</button>
                     </div>
                 </div>
@@ -764,11 +789,23 @@
 
         <!-- Pastki Menyu -->
         <div class="bottom-nav">
-            <div class="nav-item active" onclick="switchTab('tap', this)"><div class="nav-icon">👆</div> Tap</div>
-            <div class="nav-item" onclick="switchTab('mine', this)"><div class="nav-icon">⛏️</div> Mine</div>
-            <div class="nav-item" onclick="switchTab('friends', this)"><div class="nav-icon">👥</div> Friends</div>
+            <div class="nav-item active" onclick="switchTab('tap', this)"><div class="nav-icon">👆</div> Bosish</div>
+            <div class="nav-item" onclick="switchTab('mine', this)"><div class="nav-icon">⛏️</div> Shaxta</div>
+            <div class="nav-item" onclick="switchTab('friends', this)"><div class="nav-icon">👥</div> Do'stlar</div>
             <div class="nav-item" onclick="switchTab('promo', this)"><div class="nav-icon">🎁</div> Promo</div>
         </div>
+
+        <!-- ================= KODNI KO'RISH MODAL OYNASI (MAXSUS) ================= -->
+        <div class="code-modal" id="codeModal">
+            <div class="code-header">
+                <div class="code-title">root@hamster:~# cat source_code.html</div>
+                <button class="close-code-btn" onclick="closeCodeModal()">Yopish ✖</button>
+            </div>
+            <div class="code-content">
+                <pre id="codeText">Yuklanmoqda...</pre>
+            </div>
+        </div>
+
     </div>
 
     <script>
@@ -781,7 +818,6 @@
             tapPower: parseInt(localStorage.getItem('hk_tapPower')) || 1,
             passive: parseInt(localStorage.getItem('hk_passive')) || 0,
             isAdmin: localStorage.getItem('hk_isAdmin') === 'true',
-            // ADMIN KODINI SAQLASH (Agar oldin o'zgartirilgan bo'lsa, o'shani oladi, aks holda ADMIN2024)
             adminCode: localStorage.getItem('hk_adminCode') || 'ADMIN2024' 
         };
 
@@ -804,17 +840,15 @@
                 adminPanel.style.display = 'block';
             }
 
-            // Barcha ma'lumotlarni xotiraga saqlash
             localStorage.setItem('hk_coins', state.coins);
             localStorage.setItem('hk_energy', state.energy);
             localStorage.setItem('hk_maxEnergy', state.maxEnergy);
             localStorage.setItem('hk_tapPower', state.tapPower);
             localStorage.setItem('hk_passive', state.passive);
             localStorage.setItem('hk_isAdmin', state.isAdmin);
-            localStorage.setItem('hk_adminCode', state.adminCode); // Yangi admin kodini saqlash
+            localStorage.setItem('hk_adminCode', state.adminCode);
         }
 
-        // Hamsterni bosish
         hamsterEl.addEventListener('pointerdown', (e) => {
             if (state.energy >= state.tapPower) {
                 state.coins += state.tapPower;
@@ -837,7 +871,6 @@
             setTimeout(() => div.remove(), 800);
         }
 
-        // Energiya va Passiv daromad
         setInterval(() => {
             if (state.energy < state.maxEnergy) {
                 state.energy += 1;
@@ -852,7 +885,7 @@
             }
         }, 1000);
 
-        // Tablarni almashtirish
+        // ================= BO'LIMLARNI ALMASHTIRISH =================
         function switchTab(tabName, element) {
             document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
             document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
@@ -861,11 +894,8 @@
         }
 
         // ================= PROMO VA ADMIN =================
-        
         function checkPromo() {
             const input = document.getElementById('promoInput').value.trim().toUpperCase();
-            
-            // Tekshirish state.adminCode orqali bo'ladi (dinamik)
             if (input === state.adminCode) {
                 state.isAdmin = true;
                 updateUI();
@@ -876,7 +906,7 @@
                 updateUI();
                 alert("Promokod qabul qilindi! +5000 tanga 🎁");
             } else {
-                alert("Xato promokod! Qaytadan urinib ko'ring.");
+                alert("Xato promokod!");
             }
         }
 
@@ -893,61 +923,75 @@
             alert(amount.toLocaleString() + " tanga ayirildi!");
         }
 
-        // Promokodni almashtirish funksiyasi
         function changeAdminCode() {
             const oldCode = document.getElementById('oldCodeInput').value.trim().toUpperCase();
             const newCode = document.getElementById('newCodeInput').value.trim().toUpperCase();
 
             if (oldCode !== state.adminCode) {
-                alert("Xato! Eski promokodni noto'g'ri kiritdingiz.");
+                alert("Xato! Eski kodni noto'g'ri kiritdingiz.");
                 return;
             }
-
             if (newCode.length < 3) {
                 alert("Yangi kod kamida 3 ta belgidan iborat bo'lishi kerak!");
                 return;
             }
 
-            // Kodni almashtirish
             state.adminCode = newCode;
             updateUI();
-            
-            alert("🔥 Muvaffaqiyatli! Yangi admin kodingiz: " + newCode + "\nEndi shu kod bilan kirishingiz mumkin.");
-            
-            // Inputlarni tozalash
+            alert("🔥 Muvaffaqiyatli! Yangi admin kodingiz: " + newCode);
             document.getElementById('oldCodeInput').value = '';
             document.getElementById('newCodeInput').value = '';
         }
 
-        // Mine (Sotib olish)
+        // ================= SHAXTA =================
         function upgradeTap() {
             if (state.coins >= 1000) {
-                state.coins -= 1000;
-                state.tapPower += 1;
-                updateUI();
-                alert("Multi-tap yaxshilandi! +" + state.tapPower);
+                state.coins -= 1000; state.tapPower += 1; updateUI();
+                alert("Ko'p bosish yaxshilandi! Endi +" + state.tapPower);
             } else alert("Mablag' yetarli emas!");
         }
-
         function upgradeEnergy() {
             if (state.coins >= 2000) {
-                state.coins -= 2000;
-                state.maxEnergy += 50;
-                state.energy = state.maxEnergy;
-                updateUI();
+                state.coins -= 2000; state.maxEnergy += 50; state.energy = state.maxEnergy; updateUI();
                 alert("Energiya limiti oshdi! Endi " + state.maxEnergy);
             } else alert("Mablag' yetarli emas!");
         }
-
         function upgradePassive() {
             if (state.coins >= 5000) {
-                state.coins -= 5000;
-                state.passive += 1;
-                updateUI();
-                alert("Auto-bot sotib olindi! +" + state.passive + " / sekund");
+                state.coins -= 5000; state.passive += 1; updateUI();
+                alert("Avto-bot sotib olindi! Endi +" + state.passive + " sekundiga");
             } else alert("Mablag' yetarli emas!");
         }
 
+        // ================= KODNI KO'RISH (HACKER MODE) =================
+        function openCodeModal() {
+            const modal = document.getElementById('codeModal');
+            const codeText = document.getElementById('codeText');
+            modal.classList.add('active');
+            codeText.innerText = "Kod yuklanmoqda, kuting...";
+
+            // Brauzerdan hozirgi HTML faylni o'qib olish
+            fetch(window.location.href)
+                .then(response => {
+                    if (!response.ok) throw new Error("Faylni o'qish imkonsiz");
+                    return response.text();
+                })
+                .then(text => {
+                    // Matnni chiroyli qilib chiqarish
+                    codeText.innerText = text;
+                })
+                .catch(error => {
+                    // Agar GitHub Pages'da bo'lmasa (masalan telefonda fayl ochilgan bo'lsa), 
+                    // shunchaki hozirgi ekrandagi kodni ko'rsatadi
+                    codeText.innerText = "// Diqqat! Kodni to'liq ko'rish uchun ushbu faylni GitHub Pages'ga yuklang.\n\n// Hozirgi ko'rinish (Faqat brauzer ko'rgan qismi):\n\n" + document.documentElement.outerHTML;
+                });
+        }
+
+        function closeCodeModal() {
+            document.getElementById('codeModal').classList.remove('active');
+        }
+
+        // Dastlabki yuklanish
         updateUI();
     </script>
 </body>
