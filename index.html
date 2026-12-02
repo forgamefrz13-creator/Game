@@ -1,106 +1,112 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="uz">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Hamster Kombat Clone</title>
+    <title>Hamster Premium Clone</title>
     <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
+
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            user-select: none; /* Matn belgilanishini o'chiradi */
-            -webkit-tap-highlight-color: transparent; /* Telefonda bosganda ko'k rang chiqishini o'chiradi */
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            font-family: 'Inter', sans-serif;
         }
 
         body {
             background-color: #000;
             color: #fff;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
             display: flex;
             justify-content: center;
             height: 100vh;
             overflow: hidden;
         }
 
-        /* Asosiy ilova oynasi */
+        /* Asosiy ilova oynasi - Qorong'i gradient */
         .app-container {
             width: 100%;
-            max-width: 450px; /* Kompyuterda ochilganda telefon o'lchamida turadi */
+            max-width: 450px;
             height: 100%;
-            background: radial-gradient(circle at top, #2a2e3d 0%, #11131a 100%);
+            background: radial-gradient(circle at center, #1e2335 0%, #0a0b10 100%);
             display: flex;
             flex-direction: column;
             position: relative;
+            overflow-y: auto;
         }
 
-        /* Tepa qism (Statistika) */
+        /* Tepa qism */
         .top-stats {
             display: flex;
             justify-content: space-between;
-            padding: 20px 15px 10px;
+            padding: 20px 20px 10px;
             font-size: 12px;
-            color: #a1a5b5;
+            color: #8b92a5;
         }
 
         .stat-box {
             background: rgba(255, 255, 255, 0.05);
-            padding: 8px 12px;
-            border-radius: 10px;
+            padding: 8px 15px;
+            border-radius: 12px;
             display: flex;
             flex-direction: column;
             align-items: center;
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(5px);
         }
 
         .stat-value {
             color: #fff;
-            font-weight: bold;
+            font-weight: 800;
             font-size: 14px;
             display: flex;
             align-items: center;
-            gap: 4px;
+            gap: 5px;
             margin-top: 4px;
         }
 
-        /* Balans qismi */
+        /* Balans */
         .balance-section {
             text-align: center;
-            margin-top: 10px;
+            margin-top: 20px;
         }
 
         .balance {
-            font-size: 40px;
+            font-size: 48px;
             font-weight: 800;
             display: flex;
             justify-content: center;
             align-items: center;
-            gap: 10px;
-            text-shadow: 0 2px 10px rgba(255, 215, 0, 0.3);
+            gap: 12px;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
         }
 
+        /* Oltin tanga effekti */
         .coin-icon {
-            width: 40px;
-            height: 40px;
-            background: linear-gradient(135deg, #fceabb 0%, #f8b500 100%);
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
             border-radius: 50%;
             display: inline-block;
-            box-shadow: 0 4px 10px rgba(248, 181, 0, 0.5);
-            border: 2px solid #fff3c4;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.6), inset -3px -3px 5px rgba(0,0,0,0.3);
+            border: 2px solid #FFF8DC;
         }
 
-        /* Daraja (Level) qismi */
+        /* Daraja */
         .level-section {
-            padding: 15px 30px;
+            padding: 15px 40px;
             margin-top: 10px;
         }
 
         .level-info {
             display: flex;
             justify-content: space-between;
-            font-size: 12px;
-            color: #a1a5b5;
-            margin-bottom: 5px;
+            font-size: 13px;
+            color: #8b92a5;
+            margin-bottom: 8px;
+            font-weight: 600;
         }
 
         .progress-bar {
@@ -112,95 +118,117 @@
         }
 
         .progress-fill {
-            width: 20%;
+            width: 25%;
             height: 100%;
-            background: #4ade80;
+            background: linear-gradient(90deg, #4ade80, #22c55e);
             border-radius: 4px;
             box-shadow: 0 0 10px #4ade80;
         }
 
-        /* Hamster va Bosish qismi */
+        /* Hamster markazi */
         .tap-area {
             flex: 1;
             display: flex;
             justify-content: center;
             align-items: center;
             position: relative;
+            padding: 20px 0;
         }
 
         .hamster-circle {
-            width: 260px;
-            height: 260px;
+            width: 280px;
+            height: 280px;
             border-radius: 50%;
-            background: radial-gradient(circle, rgba(76, 90, 143, 0.5) 0%, rgba(17, 19, 26, 0) 70%);
-            border: 4px solid rgba(76, 90, 143, 0.8);
+            background: radial-gradient(circle, rgba(80, 100, 255, 0.2) 0%, rgba(0,0,0,0) 70%);
+            border: 3px solid rgba(80, 100, 255, 0.4);
             display: flex;
             justify-content: center;
             align-items: center;
             cursor: pointer;
-            transition: transform 0.1s ease;
-            box-shadow: 0 0 40px rgba(76, 90, 143, 0.4), inset 0 0 20px rgba(76, 90, 143, 0.4);
+            transition: transform 0.1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 0 50px rgba(80, 100, 255, 0.2), inset 0 0 30px rgba(80, 100, 255, 0.2);
         }
 
         .hamster-circle:active {
-            transform: scale(0.95);
+            transform: scale(0.92);
         }
 
         .hamster-img {
-            width: 200px;
+            width: 220px;
             height: auto;
-            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.5));
+            filter: drop-shadow(0 15px 25px rgba(0,0,0,0.6));
         }
 
-        /* Yon tomondagi Boost tugmalari */
+        /* Yon boostlar */
         .boost-btn {
             position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 60px;
-            height: 70px;
+            top: 40%;
+            width: 65px;
+            height: 75px;
             background: rgba(255, 255, 255, 0.05);
             border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 15px;
+            border-radius: 16px;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            font-size: 20px;
+            font-size: 24px;
             cursor: pointer;
+            backdrop-filter: blur(10px);
         }
 
-        .boost-left { left: 10px; }
-        .boost-right { right: 10px; }
+        .boost-left { left: 15px; }
+        .boost-right { right: 15px; }
 
         .boost-text {
-            font-size: 10px;
-            margin-top: 5px;
+            font-size: 11px;
+            margin-top: 8px;
             color: #a1a5b5;
+            font-weight: bold;
         }
 
         /* Energiya */
         .energy-section {
             text-align: center;
-            font-size: 16px;
-            color: #facc15;
-            font-weight: bold;
+            font-size: 18px;
+            color: #fff;
+            font-weight: 800;
             margin-bottom: 20px;
             display: flex;
             justify-content: center;
             align-items: center;
-            gap: 5px;
+            gap: 8px;
         }
 
-        /* Pastki menyu */
+        .energy-section span {
+            color: #facc15;
+        }
+
+        /* Morse Code qismi (Sening rasmingdagi kabi) */
+        .morse-section {
+            margin: 0 20px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 15px;
+            text-align: center;
+        }
+        .morse-title { font-size: 14px; font-weight: bold; margin-bottom: 10px; color: #4ade80;}
+        .morse-input { font-size: 24px; letter-spacing: 5px; margin-bottom: 10px; }
+        .morse-btns { display: flex; gap: 10px; justify-content: center; }
+        .morse-btns button {
+            background: #2a2e3d; color: #fff; border: none; padding: 8px 15px; border-radius: 8px; font-weight: bold;
+        }
+
+        /* Pastki menyu (Glassmorphism) */
         .bottom-nav {
             display: flex;
             justify-content: space-between;
-            background: rgba(0, 0, 0, 0.4);
+            background: rgba(20, 22, 30, 0.8);
             padding: 15px 10px;
-            border-top-left-radius: 20px;
-            border-top-right-radius: 20px;
-            backdrop-filter: blur(10px);
+            border-top-left-radius: 24px;
+            border-top-right-radius: 24px;
+            backdrop-filter: blur(15px);
             border-top: 1px solid rgba(255, 255, 255, 0.05);
         }
 
@@ -210,49 +238,56 @@
             flex-direction: column;
             align-items: center;
             font-size: 12px;
-            color: #a1a5b5;
-            gap: 5px;
+            color: #6b7280;
+            gap: 6px;
             cursor: pointer;
+            font-weight: 600;
+            transition: color 0.3s;
         }
 
-        .nav-item.active {
-            color: #fff;
-        }
+        .nav-item.active { color: #fff; }
 
         .nav-icon {
-            font-size: 20px;
+            font-size: 22px;
+            background: rgba(255,255,255,0.05);
+            padding: 5px;
+            border-radius: 10px;
         }
 
-        /* Animatsiya uchun stil */
+        /* Animatsiya */
         .floating-text {
             position: absolute;
             color: #facc15;
-            font-size: 24px;
-            font-weight: bold;
+            font-size: 28px;
+            font-weight: 900;
             pointer-events: none;
-            animation: floatUp 0.8s ease-out forwards;
+            animation: floatUp 1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
             z-index: 100;
+            text-shadow: 0 2px 10px rgba(250, 204, 21, 0.5);
         }
 
         @keyframes floatUp {
             0% { opacity: 1; transform: translateY(0) scale(1); }
-            100% { opacity: 0; transform: translateY(-100px) scale(1.5); }
+            50% { opacity: 1; transform: translateY(-50px) scale(1.2); }
+            100% { opacity: 0; transform: translateY(-100px) scale(1); }
         }
 
-        /* Sozlamalar tugmasi */
+        /* Sozlamalar */
         .settings-btn {
             position: absolute;
-            bottom: 90px;
-            left: 15px;
-            width: 40px;
-            height: 40px;
-            background: rgba(255, 255, 255, 0.1);
+            bottom: 100px;
+            left: 20px;
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.08);
             border-radius: 50%;
             display: flex;
             justify-content: center;
             align-items: center;
-            font-size: 20px;
+            font-size: 22px;
             cursor: pointer;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255,255,255,0.1);
         }
     </style>
 </head>
@@ -260,19 +295,17 @@
 
     <div class="app-container">
         
-        <!-- Tepa qism -->
         <div class="top-stats">
             <div class="stat-box">
                 Прибыль за тап
-                <div class="stat-value"><span class="coin-icon" style="width:14px;height:14px;border-width:1px;"></span> +1</div>
+                <div class="stat-value"><span class="coin-icon" style="width:16px;height:16px;border-width:1px;box-shadow:none;"></span> +1</div>
             </div>
             <div class="stat-box">
                 Прибыль в сек.
-                <div class="stat-value"><span class="coin-icon" style="width:14px;height:14px;border-width:1px;"></span> 0</div>
+                <div class="stat-value"><span class="coin-icon" style="width:16px;height:16px;border-width:1px;box-shadow:none;"></span> 0</div>
             </div>
         </div>
 
-        <!-- Balans -->
         <div class="balance-section">
             <div class="balance">
                 <span class="coin-icon"></span>
@@ -280,7 +313,6 @@
             </div>
         </div>
 
-        <!-- Daraja -->
         <div class="level-section">
             <div class="level-info">
                 <span>Второй</span>
@@ -291,16 +323,15 @@
             </div>
         </div>
 
-        <!-- Hamster qismi -->
         <div class="tap-area">
             <div class="boost-btn boost-left">
-                ✋
+                👆
                 <div class="boost-text">x2</div>
             </div>
 
-            <!-- O'zingizning hamster rasmingizni qo'yishingiz mumkin (src qismiga link) -->
+            <!-- 3D ko'rinishga yaqinroq rasm ishlatamiz -->
             <div class="hamster-circle" id="hamster">
-                <img class="hamster-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Hamster_%28PSF%29.png/240px-Hamster_%28PSF%29.png" alt="Hamster">
+                <img class="hamster-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Hamster_closeup.jpg/300px-Hamster_closeup.jpg" alt="Hamster">
             </div>
 
             <div class="boost-btn boost-right">
@@ -309,17 +340,25 @@
             </div>
         </div>
 
-        <!-- Energiya -->
         <div class="energy-section">
             ⚡ <span id="energy-count">30</span> / 100
         </div>
 
-        <!-- Sozlamalar -->
+        <!-- Morse Code (Sening rasmingdagi qism) -->
+        <div class="morse-section">
+            <div class="morse-title">🔐 Daily Cipher Mode</div>
+            <div class="morse-input" id="morse-display">- • - -</div>
+            <div class="morse-btns">
+                <button onclick="addMorse('•')">Qisqa tap = •</button>
+                <button onclick="addMorse('—')">Uzun = —</button>
+                <button onclick="clearMorse()" style="background:#ef4444;">Tozalash</button>
+            </div>
+        </div>
+
         <div class="settings-btn">⚙️</div>
 
-        <!-- Pastki Menyu -->
         <div class="bottom-nav">
-            <div class="nav-item">
+            <div class="nav-item active">
                 <div class="nav-icon">👆</div>
                 Доход за тап
             </div>
@@ -342,65 +381,71 @@
         const maxEnergy = 100;
         const tapPower = 1;
 
-        // HTML elementlarini olish
         const coinElement = document.getElementById('coin-count');
         const energyElement = document.getElementById('energy-count');
         const hamster = document.getElementById('hamster');
 
-        // Boshlang'ich qiymatlarni ekranga chiqarish
         function updateUI() {
             coinElement.innerText = coins;
             energyElement.innerText = energy;
         }
         updateUI();
 
-        // Hamsterni bosish eventi
         hamster.addEventListener('pointerdown', (e) => {
             if (energy > 0) {
-                // Qiymatlarni o'zgartirish
                 coins += tapPower;
                 energy -= 1;
                 
-                // Ekranni yangilash
                 updateUI();
-
-                // Ma'lumotlarni brauzer xotirasiga saqlash (yangilanganda o'chib ketmasligi uchun)
                 localStorage.setItem('hamster_coins', coins);
                 localStorage.setItem('hamster_energy', energy);
 
-                // Vizual effekt (+1 chiqishi)
                 createFloatingText(e.clientX, e.clientY);
             } else {
-                // Energiya tugaganda
-                alert("Энергия закончилась! (Energiya tugadi!)");
+                // Vizual ogohlantirish
+                energyElement.style.color = '#ef4444';
+                setTimeout(() => energyElement.style.color = '#facc15', 300);
             }
         });
 
-        // +1 yozuvi chiqib yuqoriga qarab uchish animatsiyasi
         function createFloatingText(x, y) {
             const div = document.createElement('div');
             div.innerText = "+1";
             div.className = 'floating-text';
-            div.style.left = (x - 10) + 'px';
-            div.style.top = (y - 30) + 'px';
+            div.style.left = (x - 15) + 'px';
+            div.style.top = (y - 40) + 'px';
             
             document.body.appendChild(div);
 
-            // Animatsiya tugagach elementni o'chirish
             setTimeout(() => {
                 div.remove();
-            }, 800);
+            }, 1000);
         }
 
-        // Har 3 sekundda energiya tiklanadi (Test uchun qulaylik)
+        // Energiya tiklanadi
         setInterval(() => {
             if (energy < maxEnergy) {
                 energy += 1;
                 updateUI();
                 localStorage.setItem('hamster_energy', energy);
             }
-        }, 3000);
+        }, 2000);
 
+        // Morse kodi logikasi
+        let morseText = "";
+        const morseDisplay = document.getElementById('morse-display');
+
+        function addMorse(symbol) {
+            if(morseText.length < 15) {
+                morseText += symbol + " ";
+                morseDisplay.innerText = morseText;
+            }
+        }
+
+        function clearMorse() {
+            morseText = "";
+            morseDisplay.innerText = "- • - -"; // Default
+        }
     </script>
 </body>
 </html>
