@@ -2,56 +2,43 @@
 <html lang="uz">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Hamster O'yini</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
 
+        /* Asosiy sozlamalar */
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            user-select: none;
-            -webkit-tap-highlight-color: transparent;
             font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
         }
 
-        /* Ekran balandligini to'g'ri hisoblash (mobil brauzerlar uchun) */
         html, body {
-            height: 100%;
-            margin: 0;
-            padding: 0;
-            overflow: hidden;
             background-color: #000;
             color: #fff;
+            min-height: 100vh;
+            /* Scroll tabiiy ishlashi uchun hech qanday overflow-hidden yo'q */
         }
 
+        /* Asosiy oyna (Markazlashgan) */
         .app-container {
             width: 100%;
-            height: 100vh;
-            height: 100dvh; /* Zamonaviy brauzerlar uchun aniq balandlik */
             max-width: 500px;
             margin: 0 auto;
+            min-height: 100vh;
             background: radial-gradient(circle at center, #1e2335 0%, #0a0b10 100%);
-            display: flex;
-            flex-direction: column;
-            position: relative;
-            overflow: hidden;
-        }
-
-        /* Kontent oynasi (Scroll bo'ladigan qism) */
-        .content-area {
-            flex: 1;
-            overflow-y: auto;
-            padding-bottom: 80px; /* Pastki menyu uchun joy */
+            padding-bottom: 90px; /* Pastki menyu ostida qolib ketmasligi uchun joy */
             position: relative;
         }
 
-        /* Bo'limlar */
+        /* Bo'limlar (Oynalar) */
         .view {
             display: none;
             flex-direction: column;
-            min-height: 100%;
+            width: 100%;
         }
         .view.active {
             display: flex;
@@ -117,8 +104,9 @@
 
         /* Hamster qismi */
         .tap-area {
-            flex: 1; display: flex; justify-content: center; align-items: center; position: relative;
-            min-height: 300px;
+            display: flex; justify-content: center; align-items: center; position: relative;
+            min-height: 350px;
+            margin-top: 20px;
         }
         .hamster-circle {
             width: 260px; height: 260px; border-radius: 50%;
@@ -135,7 +123,7 @@
         }
 
         .boost-btn {
-            position: absolute; top: 40%; width: 60px; height: 70px;
+            position: absolute; top: 35%; width: 60px; height: 70px;
             background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1);
             border-radius: 16px; display: flex; flex-direction: column;
             justify-content: center; align-items: center; font-size: 22px;
@@ -199,13 +187,15 @@
         .admin-btn.blue { background: #3b82f6; color: #fff; }
         .admin-btn.dark { background: #333; color: #4ade80; border: 1px solid #4ade80; font-family: monospace; font-size: 16px;}
 
-        /* ================= PASTKI MENYU (QAT'IY PASTDA TURADI) ================= */
+        /* ================= PASTKI MENYU (FIXED - MIXLANGAN) ================= */
         .bottom-nav {
-            position: absolute;
+            position: fixed; /* Ekranga mixlandi */
             bottom: 0;
-            left: 0;
+            left: 50%;
+            transform: translateX(-50%); /* Markazga tekislash */
             width: 100%;
-            height: 70px;
+            max-width: 500px;
+            height: 75px;
             display: flex;
             justify-content: space-around;
             align-items: center;
@@ -236,7 +226,7 @@
 
         /* Kodni ko'rish oynasi */
         .code-modal {
-            display: none; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
             background: rgba(0, 0, 0, 0.95); z-index: 10000;
             flex-direction: column; padding: 15px;
         }
@@ -264,133 +254,128 @@
 
     <div class="app-container">
         
-        <!-- Kontent joylashadigan asosiy qism (Scroll bo'ladi) -->
-        <div class="content-area">
-            
-            <!-- 1. BOSISH BO'LIMI -->
-            <div class="view active" id="view-tap">
-                <div class="top-stats">
-                    <div class="stat-box">Har bosishga<div class="stat-value" id="stat-tap">+1</div></div>
-                    <div class="stat-box">Sekundiga<div class="stat-value" id="stat-passive">+0</div></div>
-                </div>
-                <div class="balance-section">
-                    <div class="balance"><span class="coin-icon"></span><span id="coin-count">292</span></div>
-                </div>
-                <div class="level-section">
-                    <div class="level-info"><span>Ikkinchi daraja</span><span>Darajalar: 2/10</span></div>
-                    <div class="progress-bar"><div class="progress-fill"></div></div>
-                </div>
-                <div class="tap-area">
-                    <div class="boost-btn boost-left">👆<div class="boost-text">x2</div></div>
-                    <div class="hamster-circle" id="hamster">
-                        <svg class="hamster-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-                            <circle cx="50" cy="50" r="45" fill="#d99b53" />
-                            <circle cx="50" cy="50" r="40" fill="#f2ce9e" />
-                            <circle cx="30" cy="30" r="12" fill="#d99b53" />
-                            <circle cx="70" cy="30" r="12" fill="#d99b53" />
-                            <circle cx="30" cy="30" r="6" fill="#f7a8b8" />
-                            <circle cx="70" cy="30" r="6" fill="#f7a8b8" />
-                            <circle cx="35" cy="50" r="5" fill="#000" />
-                            <circle cx="65" cy="50" r="5" fill="#000" />
-                            <circle cx="36" cy="48" r="2" fill="#fff" />
-                            <circle cx="66" cy="48" r="2" fill="#fff" />
-                            <circle cx="50" cy="60" r="4" fill="#f7a8b8" />
-                            <path d="M 40 70 Q 50 80 60 70" stroke="#000" stroke-width="2" fill="none" stroke-linecap="round"/>
-                            <path d="M 20 60 L 30 62 M 20 65 L 30 67" stroke="#000" stroke-width="2" />
-                            <path d="M 80 60 L 70 62 M 80 65 L 70 67" stroke="#000" stroke-width="2" />
-                        </svg>
-                    </div>
-                    <div class="boost-btn boost-right">⛏️<div class="boost-text">x2</div></div>
-                </div>
-                <div class="energy-section">⚡ <span id="energy-count">30</span> / <span id="max-energy">100</span></div>
+        <!-- 1. BOSISH BO'LIMI -->
+        <div class="view active" id="view-tap">
+            <div class="top-stats">
+                <div class="stat-box">Har bosishga<div class="stat-value" id="stat-tap">+1</div></div>
+                <div class="stat-box">Sekundiga<div class="stat-value" id="stat-passive">+0</div></div>
             </div>
-
-            <!-- 2. SHAXTA BO'LIMI -->
-            <div class="view" id="view-mine">
-                <div class="top-stats" style="justify-content: center; font-size: 18px; font-weight: bold; color: #fff; margin-top: 10px;">⛏️ Shaxta</div>
-                <div class="mine-container">
-                    <div class="mine-card">
-                        <div class="mine-info"><h3>Ko'p bosish</h3><p>Har bosishda +1 tanga</p></div>
-                        <button class="buy-btn" onclick="upgradeTap()">Sotib olish (1000)</button>
-                    </div>
-                    <div class="mine-card">
-                        <div class="mine-info"><h3>Energiya chegarasi</h3><p>Maksimal energiya +50</p></div>
-                        <button class="buy-btn" onclick="upgradeEnergy()">Sotib olish (2000)</button>
-                    </div>
-                    <div class="mine-card">
-                        <div class="mine-info"><h3>Avto-bot</h3><p>Passiv daromad +1/sek</p></div>
-                        <button class="buy-btn" onclick="upgradePassive()">Sotib olish (5000)</button>
-                    </div>
+            <div class="balance-section">
+                <div class="balance"><span class="coin-icon"></span><span id="coin-count">292</span></div>
+            </div>
+            <div class="level-section">
+                <div class="level-info"><span>Ikkinchi daraja</span><span>Darajalar: 2/10</span></div>
+                <div class="progress-bar"><div class="progress-fill"></div></div>
+            </div>
+            <div class="tap-area">
+                <div class="boost-btn boost-left">👆<div class="boost-text">x2</div></div>
+                <div class="hamster-circle" id="hamster">
+                    <svg class="hamster-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="50" cy="50" r="45" fill="#d99b53" />
+                        <circle cx="50" cy="50" r="40" fill="#f2ce9e" />
+                        <circle cx="30" cy="30" r="12" fill="#d99b53" />
+                        <circle cx="70" cy="30" r="12" fill="#d99b53" />
+                        <circle cx="30" cy="30" r="6" fill="#f7a8b8" />
+                        <circle cx="70" cy="30" r="6" fill="#f7a8b8" />
+                        <circle cx="35" cy="50" r="5" fill="#000" />
+                        <circle cx="65" cy="50" r="5" fill="#000" />
+                        <circle cx="36" cy="48" r="2" fill="#fff" />
+                        <circle cx="66" cy="48" r="2" fill="#fff" />
+                        <circle cx="50" cy="60" r="4" fill="#f7a8b8" />
+                        <path d="M 40 70 Q 50 80 60 70" stroke="#000" stroke-width="2" fill="none" stroke-linecap="round"/>
+                        <path d="M 20 60 L 30 62 M 20 65 L 30 67" stroke="#000" stroke-width="2" />
+                        <path d="M 80 60 L 70 62 M 80 65 L 70 67" stroke="#000" stroke-width="2" />
+                    </svg>
                 </div>
+                <div class="boost-btn boost-right">⛏️<div class="boost-text">x2</div></div>
             </div>
+            <div class="energy-section">⚡ <span id="energy-count">30</span> / <span id="max-energy">100</span></div>
+        </div>
 
-            <!-- 3. DO'STLAR BO'LIMI -->
-            <div class="view" id="view-friends">
-                <div class="top-stats" style="justify-content: center; font-size: 18px; font-weight: bold; color: #fff; margin-top: 10px;">👥 Do'stlar</div>
-                <div class="friends-container">
-                    <h3>Sizning do'stlaringiz: 2</h3>
-                    <p style="color: #8b92a5; margin-top: 10px;">Har bir do'st uchun 5000 tanga oling!</p>
-                    <button class="invite-btn" onclick="alert('Havola nusxalandi! Do\'stlaringizga yuboring.')">Do'stni taklif qilish</button>
-                    <div class="friend-item"><span>Ali (Bronza)</span><span>+5000 🪙</span></div>
-                    <div class="friend-item"><span>Vali (Kumush)</span><span>+25000 🪙</span></div>
+        <!-- 2. SHAXTA BO'LIMI -->
+        <div class="view" id="view-mine">
+            <div class="top-stats" style="justify-content: center; font-size: 18px; font-weight: bold; color: #fff; margin-top: 20px;">⛏️ Shaxta</div>
+            <div class="mine-container">
+                <div class="mine-card">
+                    <div class="mine-info"><h3>Ko'p bosish</h3><p>Har bosishda +1 tanga</p></div>
+                    <button class="buy-btn" onclick="upgradeTap()">Sotib olish (1000)</button>
                 </div>
-            </div>
-
-            <!-- 4. PROMO VA ADMIN BO'LIMI -->
-            <div class="view" id="view-promo">
-                <div class="top-stats" style="justify-content: center; font-size: 18px; font-weight: bold; color: #fff; margin-top: 10px;">🎁 Promo va Admin</div>
-                <div class="promo-container">
-                    <input type="text" class="promo-input" id="promoInput" placeholder="Promokodni kiriting...">
-                    <button class="promo-btn" onclick="checkPromo()">Tekshirish</button>
-
-                    <div class="admin-panel" id="adminPanel">
-                        <h3 style="color: #ef4444; margin-bottom: 10px; text-align: center;">👑 ADMIN PANEL</h3>
-                        <p style="font-size: 12px; color: #ccc; margin-bottom: 15px; text-align: center;">Pul qo'shish yoki ayirish:</p>
-                        
-                        <button class="admin-btn add" onclick="adminAddMoney(1000000)">+1,000,000 Tanga Qo'shish</button>
-                        <button class="admin-btn add" onclick="adminAddMoney(10000)">+10,000 Tanga Qo'shish</button>
-                        <button class="admin-btn" onclick="adminRemoveMoney(50000)">-50,000 Tanga Ayirish</button>
-                        <button class="admin-btn dark" onclick="openCodeModal()">💻 O'yin Kodini Ko'rish</button>
-
-                        <div style="margin-top: 20px; border-top: 1px solid #ef4444; padding-top: 15px;">
-                            <p style="font-size: 12px; color: #facc15; margin-bottom: 10px; text-align: center; font-weight: bold;">Admin kodini almashtirish</p>
-                            <input type="text" id="oldCodeInput" class="promo-input" placeholder="Eski kod..." style="margin-bottom: 8px; padding: 10px;">
-                            <input type="text" id="newCodeInput" class="promo-input" placeholder="Yangi kod..." style="margin-bottom: 8px; padding: 10px;">
-                            <button class="admin-btn blue" onclick="changeAdminCode()">Kodni O'zgartirish</button>
-                        </div>
-                    </div>
+                <div class="mine-card">
+                    <div class="mine-info"><h3>Energiya chegarasi</h3><p>Maksimal energiya +50</p></div>
+                    <button class="buy-btn" onclick="upgradeEnergy()">Sotib olish (2000)</button>
                 </div>
-            </div>
-
-        </div> <!-- Kontent qismi tugadi -->
-
-        <!-- ================= PASTKI MENYU ================= -->
-        <div class="bottom-nav">
-            <div class="nav-item active" onclick="switchTab('tap', this)">
-                <div class="nav-icon">👆</div> Bosish
-            </div>
-            <div class="nav-item" onclick="switchTab('mine', this)">
-                <div class="nav-icon">⛏️</div> Shaxta
-            </div>
-            <div class="nav-item" onclick="switchTab('friends', this)">
-                <div class="nav-icon">👥</div> Do'stlar
-            </div>
-            <div class="nav-item" onclick="switchTab('promo', this)">
-                <div class="nav-icon">🎁</div> Promo
+                <div class="mine-card">
+                    <div class="mine-info"><h3>Avto-bot</h3><p>Passiv daromad +1/sek</p></div>
+                    <button class="buy-btn" onclick="upgradePassive()">Sotib olish (5000)</button>
+                </div>
             </div>
         </div>
 
-        <!-- Kodni ko'rish modal oynasi -->
-        <div class="code-modal" id="codeModal">
-            <div class="code-header">
-                <div class="code-title">root@hamster:~# source_code</div>
-                <button class="close-code-btn" onclick="closeCodeModal()">Yopish ✖</button>
-            </div>
-            <div class="code-content">
-                <pre id="codeText">Yuklanmoqda...</pre>
+        <!-- 3. DO'STLAR BO'LIMI -->
+        <div class="view" id="view-friends">
+            <div class="top-stats" style="justify-content: center; font-size: 18px; font-weight: bold; color: #fff; margin-top: 20px;">👥 Do'stlar</div>
+            <div class="friends-container">
+                <h3>Sizning do'stlaringiz: 2</h3>
+                <p style="color: #8b92a5; margin-top: 10px;">Har bir do'st uchun 5000 tanga oling!</p>
+                <button class="invite-btn" onclick="alert('Havola nusxalandi! Do\'stlaringizga yuboring.')">Do'stni taklif qilish</button>
+                <div class="friend-item"><span>Ali (Bronza)</span><span>+5000 🪙</span></div>
+                <div class="friend-item"><span>Vali (Kumush)</span><span>+25000 🪙</span></div>
             </div>
         </div>
 
+        <!-- 4. PROMO VA ADMIN BO'LIMI -->
+        <div class="view" id="view-promo">
+            <div class="top-stats" style="justify-content: center; font-size: 18px; font-weight: bold; color: #fff; margin-top: 20px;">🎁 Promo va Admin</div>
+            <div class="promo-container">
+                <input type="text" class="promo-input" id="promoInput" placeholder="Promokodni kiriting...">
+                <button class="promo-btn" onclick="checkPromo()">Tekshirish</button>
+
+                <div class="admin-panel" id="adminPanel">
+                    <h3 style="color: #ef4444; margin-bottom: 10px; text-align: center;">👑 ADMIN PANEL</h3>
+                    <p style="font-size: 12px; color: #ccc; margin-bottom: 15px; text-align: center;">Pul qo'shish yoki ayirish:</p>
+                    
+                    <button class="admin-btn add" onclick="adminAddMoney(1000000)">+1,000,000 Tanga Qo'shish</button>
+                    <button class="admin-btn add" onclick="adminAddMoney(10000)">+10,000 Tanga Qo'shish</button>
+                    <button class="admin-btn" onclick="adminRemoveMoney(50000)">-50,000 Tanga Ayirish</button>
+                    <button class="admin-btn dark" onclick="openCodeModal()">💻 O'yin Kodini Ko'rish</button>
+
+                    <div style="margin-top: 20px; border-top: 1px solid #ef4444; padding-top: 15px;">
+                        <p style="font-size: 12px; color: #facc15; margin-bottom: 10px; text-align: center; font-weight: bold;">Admin kodini almashtirish</p>
+                        <input type="text" id="oldCodeInput" class="promo-input" placeholder="Eski kod..." style="margin-bottom: 8px; padding: 10px;">
+                        <input type="text" id="newCodeInput" class="promo-input" placeholder="Yangi kod..." style="margin-bottom: 8px; padding: 10px;">
+                        <button class="admin-btn blue" onclick="changeAdminCode()">Kodni O'zgartirish</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div> <!-- App container tugadi -->
+
+    <!-- ================= PASTKI MENYU (BODY ICHIDA, FIXED) ================= -->
+    <div class="bottom-nav">
+        <div class="nav-item active" onclick="switchTab('tap', this)">
+            <div class="nav-icon">👆</div> Bosish
+        </div>
+        <div class="nav-item" onclick="switchTab('mine', this)">
+            <div class="nav-icon">⛏️</div> Shaxta
+        </div>
+        <div class="nav-item" onclick="switchTab('friends', this)">
+            <div class="nav-icon">👥</div> Do'stlar
+        </div>
+        <div class="nav-item" onclick="switchTab('promo', this)">
+            <div class="nav-icon">🎁</div> Promo
+        </div>
+    </div>
+
+    <!-- Kodni ko'rish modal oynasi -->
+    <div class="code-modal" id="codeModal">
+        <div class="code-header">
+            <div class="code-title">root@hamster:~# source_code</div>
+            <button class="close-code-btn" onclick="closeCodeModal()">Yopish ✖</button>
+        </div>
+        <div class="code-content">
+            <pre id="codeText">Yuklanmoqda...</pre>
+        </div>
     </div>
 
     <script>
@@ -435,60 +420,68 @@
 
         hamsterEl.addEventListener('pointerdown', (e) => {
             if (state.energy >= state.tapPower) {
-                st<!DOCTYPE html>
+                state.coins += state.tapPower;
+                state.energy -= state.tapPower;
+                updateUI();
+                createFloatingText(e.clientX, e.clientY, '+' + state.tapPower);
+            } else {
+                energyEl.style.color = '#ef4444';
+                setTimeout(() => energyEl.style.color = '#facc15', 300);
+            }
+        });
+
+        function createFloatingText(x, y, text) {
+            const div = document.createElement('div');
+            div.innerText = text;
+            div.className = 'floating-text';
+            div.style.left = (x - 15) + 'px';
+            div.style.top = (y - 40) + 'px';
+            document.body.appendChild(div);
+            setTimeout(() => div.remove(), 800);
+        }
+
+        setInterval(() => {
+            if (state.en<!DOCTYPE html>
 <html lang="uz">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Hamster O'yini</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
 
+        /* Asosiy sozlamalar */
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            user-select: none;
-            -webkit-tap-highlight-color: transparent;
             font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
         }
 
-        /* Ekran balandligini to'g'ri hisoblash (mobil brauzerlar uchun) */
         html, body {
-            height: 100%;
-            margin: 0;
-            padding: 0;
-            overflow: hidden;
             background-color: #000;
             color: #fff;
+            min-height: 100vh;
+            /* Scroll tabiiy ishlashi uchun hech qanday overflow-hidden yo'q */
         }
 
+        /* Asosiy oyna (Markazlashgan) */
         .app-container {
             width: 100%;
-            height: 100vh;
-            height: 100dvh; /* Zamonaviy brauzerlar uchun aniq balandlik */
             max-width: 500px;
             margin: 0 auto;
+            min-height: 100vh;
             background: radial-gradient(circle at center, #1e2335 0%, #0a0b10 100%);
-            display: flex;
-            flex-direction: column;
-            position: relative;
-            overflow: hidden;
-        }
-
-        /* Kontent oynasi (Scroll bo'ladigan qism) */
-        .content-area {
-            flex: 1;
-            overflow-y: auto;
-            padding-bottom: 80px; /* Pastki menyu uchun joy */
+            padding-bottom: 90px; /* Pastki menyu ostida qolib ketmasligi uchun joy */
             position: relative;
         }
 
-        /* Bo'limlar */
+        /* Bo'limlar (Oynalar) */
         .view {
             display: none;
             flex-direction: column;
-            min-height: 100%;
+            width: 100%;
         }
         .view.active {
             display: flex;
@@ -554,8 +547,9 @@
 
         /* Hamster qismi */
         .tap-area {
-            flex: 1; display: flex; justify-content: center; align-items: center; position: relative;
-            min-height: 300px;
+            display: flex; justify-content: center; align-items: center; position: relative;
+            min-height: 350px;
+            margin-top: 20px;
         }
         .hamster-circle {
             width: 260px; height: 260px; border-radius: 50%;
@@ -572,7 +566,7 @@
         }
 
         .boost-btn {
-            position: absolute; top: 40%; width: 60px; height: 70px;
+            position: absolute; top: 35%; width: 60px; height: 70px;
             background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1);
             border-radius: 16px; display: flex; flex-direction: column;
             justify-content: center; align-items: center; font-size: 22px;
@@ -636,13 +630,15 @@
         .admin-btn.blue { background: #3b82f6; color: #fff; }
         .admin-btn.dark { background: #333; color: #4ade80; border: 1px solid #4ade80; font-family: monospace; font-size: 16px;}
 
-        /* ================= PASTKI MENYU (QAT'IY PASTDA TURADI) ================= */
+        /* ================= PASTKI MENYU (FIXED - MIXLANGAN) ================= */
         .bottom-nav {
-            position: absolute;
+            position: fixed; /* Ekranga mixlandi */
             bottom: 0;
-            left: 0;
+            left: 50%;
+            transform: translateX(-50%); /* Markazga tekislash */
             width: 100%;
-            height: 70px;
+            max-width: 500px;
+            height: 75px;
             display: flex;
             justify-content: space-around;
             align-items: center;
@@ -673,7 +669,7 @@
 
         /* Kodni ko'rish oynasi */
         .code-modal {
-            display: none; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
             background: rgba(0, 0, 0, 0.95); z-index: 10000;
             flex-direction: column; padding: 15px;
         }
@@ -701,133 +697,128 @@
 
     <div class="app-container">
         
-        <!-- Kontent joylashadigan asosiy qism (Scroll bo'ladi) -->
-        <div class="content-area">
-            
-            <!-- 1. BOSISH BO'LIMI -->
-            <div class="view active" id="view-tap">
-                <div class="top-stats">
-                    <div class="stat-box">Har bosishga<div class="stat-value" id="stat-tap">+1</div></div>
-                    <div class="stat-box">Sekundiga<div class="stat-value" id="stat-passive">+0</div></div>
-                </div>
-                <div class="balance-section">
-                    <div class="balance"><span class="coin-icon"></span><span id="coin-count">292</span></div>
-                </div>
-                <div class="level-section">
-                    <div class="level-info"><span>Ikkinchi daraja</span><span>Darajalar: 2/10</span></div>
-                    <div class="progress-bar"><div class="progress-fill"></div></div>
-                </div>
-                <div class="tap-area">
-                    <div class="boost-btn boost-left">👆<div class="boost-text">x2</div></div>
-                    <div class="hamster-circle" id="hamster">
-                        <svg class="hamster-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-                            <circle cx="50" cy="50" r="45" fill="#d99b53" />
-                            <circle cx="50" cy="50" r="40" fill="#f2ce9e" />
-                            <circle cx="30" cy="30" r="12" fill="#d99b53" />
-                            <circle cx="70" cy="30" r="12" fill="#d99b53" />
-                            <circle cx="30" cy="30" r="6" fill="#f7a8b8" />
-                            <circle cx="70" cy="30" r="6" fill="#f7a8b8" />
-                            <circle cx="35" cy="50" r="5" fill="#000" />
-                            <circle cx="65" cy="50" r="5" fill="#000" />
-                            <circle cx="36" cy="48" r="2" fill="#fff" />
-                            <circle cx="66" cy="48" r="2" fill="#fff" />
-                            <circle cx="50" cy="60" r="4" fill="#f7a8b8" />
-                            <path d="M 40 70 Q 50 80 60 70" stroke="#000" stroke-width="2" fill="none" stroke-linecap="round"/>
-                            <path d="M 20 60 L 30 62 M 20 65 L 30 67" stroke="#000" stroke-width="2" />
-                            <path d="M 80 60 L 70 62 M 80 65 L 70 67" stroke="#000" stroke-width="2" />
-                        </svg>
-                    </div>
-                    <div class="boost-btn boost-right">⛏️<div class="boost-text">x2</div></div>
-                </div>
-                <div class="energy-section">⚡ <span id="energy-count">30</span> / <span id="max-energy">100</span></div>
+        <!-- 1. BOSISH BO'LIMI -->
+        <div class="view active" id="view-tap">
+            <div class="top-stats">
+                <div class="stat-box">Har bosishga<div class="stat-value" id="stat-tap">+1</div></div>
+                <div class="stat-box">Sekundiga<div class="stat-value" id="stat-passive">+0</div></div>
             </div>
-
-            <!-- 2. SHAXTA BO'LIMI -->
-            <div class="view" id="view-mine">
-                <div class="top-stats" style="justify-content: center; font-size: 18px; font-weight: bold; color: #fff; margin-top: 10px;">⛏️ Shaxta</div>
-                <div class="mine-container">
-                    <div class="mine-card">
-                        <div class="mine-info"><h3>Ko'p bosish</h3><p>Har bosishda +1 tanga</p></div>
-                        <button class="buy-btn" onclick="upgradeTap()">Sotib olish (1000)</button>
-                    </div>
-                    <div class="mine-card">
-                        <div class="mine-info"><h3>Energiya chegarasi</h3><p>Maksimal energiya +50</p></div>
-                        <button class="buy-btn" onclick="upgradeEnergy()">Sotib olish (2000)</button>
-                    </div>
-                    <div class="mine-card">
-                        <div class="mine-info"><h3>Avto-bot</h3><p>Passiv daromad +1/sek</p></div>
-                        <button class="buy-btn" onclick="upgradePassive()">Sotib olish (5000)</button>
-                    </div>
+            <div class="balance-section">
+                <div class="balance"><span class="coin-icon"></span><span id="coin-count">292</span></div>
+            </div>
+            <div class="level-section">
+                <div class="level-info"><span>Ikkinchi daraja</span><span>Darajalar: 2/10</span></div>
+                <div class="progress-bar"><div class="progress-fill"></div></div>
+            </div>
+            <div class="tap-area">
+                <div class="boost-btn boost-left">👆<div class="boost-text">x2</div></div>
+                <div class="hamster-circle" id="hamster">
+                    <svg class="hamster-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="50" cy="50" r="45" fill="#d99b53" />
+                        <circle cx="50" cy="50" r="40" fill="#f2ce9e" />
+                        <circle cx="30" cy="30" r="12" fill="#d99b53" />
+                        <circle cx="70" cy="30" r="12" fill="#d99b53" />
+                        <circle cx="30" cy="30" r="6" fill="#f7a8b8" />
+                        <circle cx="70" cy="30" r="6" fill="#f7a8b8" />
+                        <circle cx="35" cy="50" r="5" fill="#000" />
+                        <circle cx="65" cy="50" r="5" fill="#000" />
+                        <circle cx="36" cy="48" r="2" fill="#fff" />
+                        <circle cx="66" cy="48" r="2" fill="#fff" />
+                        <circle cx="50" cy="60" r="4" fill="#f7a8b8" />
+                        <path d="M 40 70 Q 50 80 60 70" stroke="#000" stroke-width="2" fill="none" stroke-linecap="round"/>
+                        <path d="M 20 60 L 30 62 M 20 65 L 30 67" stroke="#000" stroke-width="2" />
+                        <path d="M 80 60 L 70 62 M 80 65 L 70 67" stroke="#000" stroke-width="2" />
+                    </svg>
                 </div>
+                <div class="boost-btn boost-right">⛏️<div class="boost-text">x2</div></div>
             </div>
+            <div class="energy-section">⚡ <span id="energy-count">30</span> / <span id="max-energy">100</span></div>
+        </div>
 
-            <!-- 3. DO'STLAR BO'LIMI -->
-            <div class="view" id="view-friends">
-                <div class="top-stats" style="justify-content: center; font-size: 18px; font-weight: bold; color: #fff; margin-top: 10px;">👥 Do'stlar</div>
-                <div class="friends-container">
-                    <h3>Sizning do'stlaringiz: 2</h3>
-                    <p style="color: #8b92a5; margin-top: 10px;">Har bir do'st uchun 5000 tanga oling!</p>
-                    <button class="invite-btn" onclick="alert('Havola nusxalandi! Do\'stlaringizga yuboring.')">Do'stni taklif qilish</button>
-                    <div class="friend-item"><span>Ali (Bronza)</span><span>+5000 🪙</span></div>
-                    <div class="friend-item"><span>Vali (Kumush)</span><span>+25000 🪙</span></div>
+        <!-- 2. SHAXTA BO'LIMI -->
+        <div class="view" id="view-mine">
+            <div class="top-stats" style="justify-content: center; font-size: 18px; font-weight: bold; color: #fff; margin-top: 20px;">⛏️ Shaxta</div>
+            <div class="mine-container">
+                <div class="mine-card">
+                    <div class="mine-info"><h3>Ko'p bosish</h3><p>Har bosishda +1 tanga</p></div>
+                    <button class="buy-btn" onclick="upgradeTap()">Sotib olish (1000)</button>
                 </div>
-            </div>
-
-            <!-- 4. PROMO VA ADMIN BO'LIMI -->
-            <div class="view" id="view-promo">
-                <div class="top-stats" style="justify-content: center; font-size: 18px; font-weight: bold; color: #fff; margin-top: 10px;">🎁 Promo va Admin</div>
-                <div class="promo-container">
-                    <input type="text" class="promo-input" id="promoInput" placeholder="Promokodni kiriting...">
-                    <button class="promo-btn" onclick="checkPromo()">Tekshirish</button>
-
-                    <div class="admin-panel" id="adminPanel">
-                        <h3 style="color: #ef4444; margin-bottom: 10px; text-align: center;">👑 ADMIN PANEL</h3>
-                        <p style="font-size: 12px; color: #ccc; margin-bottom: 15px; text-align: center;">Pul qo'shish yoki ayirish:</p>
-                        
-                        <button class="admin-btn add" onclick="adminAddMoney(1000000)">+1,000,000 Tanga Qo'shish</button>
-                        <button class="admin-btn add" onclick="adminAddMoney(10000)">+10,000 Tanga Qo'shish</button>
-                        <button class="admin-btn" onclick="adminRemoveMoney(50000)">-50,000 Tanga Ayirish</button>
-                        <button class="admin-btn dark" onclick="openCodeModal()">💻 O'yin Kodini Ko'rish</button>
-
-                        <div style="margin-top: 20px; border-top: 1px solid #ef4444; padding-top: 15px;">
-                            <p style="font-size: 12px; color: #facc15; margin-bottom: 10px; text-align: center; font-weight: bold;">Admin kodini almashtirish</p>
-                            <input type="text" id="oldCodeInput" class="promo-input" placeholder="Eski kod..." style="margin-bottom: 8px; padding: 10px;">
-                            <input type="text" id="newCodeInput" class="promo-input" placeholder="Yangi kod..." style="margin-bottom: 8px; padding: 10px;">
-                            <button class="admin-btn blue" onclick="changeAdminCode()">Kodni O'zgartirish</button>
-                        </div>
-                    </div>
+                <div class="mine-card">
+                    <div class="mine-info"><h3>Energiya chegarasi</h3><p>Maksimal energiya +50</p></div>
+                    <button class="buy-btn" onclick="upgradeEnergy()">Sotib olish (2000)</button>
                 </div>
-            </div>
-
-        </div> <!-- Kontent qismi tugadi -->
-
-        <!-- ================= PASTKI MENYU ================= -->
-        <div class="bottom-nav">
-            <div class="nav-item active" onclick="switchTab('tap', this)">
-                <div class="nav-icon">👆</div> Bosish
-            </div>
-            <div class="nav-item" onclick="switchTab('mine', this)">
-                <div class="nav-icon">⛏️</div> Shaxta
-            </div>
-            <div class="nav-item" onclick="switchTab('friends', this)">
-                <div class="nav-icon">👥</div> Do'stlar
-            </div>
-            <div class="nav-item" onclick="switchTab('promo', this)">
-                <div class="nav-icon">🎁</div> Promo
+                <div class="mine-card">
+                    <div class="mine-info"><h3>Avto-bot</h3><p>Passiv daromad +1/sek</p></div>
+                    <button class="buy-btn" onclick="upgradePassive()">Sotib olish (5000)</button>
+                </div>
             </div>
         </div>
 
-        <!-- Kodni ko'rish modal oynasi -->
-        <div class="code-modal" id="codeModal">
-            <div class="code-header">
-                <div class="code-title">root@hamster:~# source_code</div>
-                <button class="close-code-btn" onclick="closeCodeModal()">Yopish ✖</button>
-            </div>
-            <div class="code-content">
-                <pre id="codeText">Yuklanmoqda...</pre>
+        <!-- 3. DO'STLAR BO'LIMI -->
+        <div class="view" id="view-friends">
+            <div class="top-stats" style="justify-content: center; font-size: 18px; font-weight: bold; color: #fff; margin-top: 20px;">👥 Do'stlar</div>
+            <div class="friends-container">
+                <h3>Sizning do'stlaringiz: 2</h3>
+                <p style="color: #8b92a5; margin-top: 10px;">Har bir do'st uchun 5000 tanga oling!</p>
+                <button class="invite-btn" onclick="alert('Havola nusxalandi! Do\'stlaringizga yuboring.')">Do'stni taklif qilish</button>
+                <div class="friend-item"><span>Ali (Bronza)</span><span>+5000 🪙</span></div>
+                <div class="friend-item"><span>Vali (Kumush)</span><span>+25000 🪙</span></div>
             </div>
         </div>
 
+        <!-- 4. PROMO VA ADMIN BO'LIMI -->
+        <div class="view" id="view-promo">
+            <div class="top-stats" style="justify-content: center; font-size: 18px; font-weight: bold; color: #fff; margin-top: 20px;">🎁 Promo va Admin</div>
+            <div class="promo-container">
+                <input type="text" class="promo-input" id="promoInput" placeholder="Promokodni kiriting...">
+                <button class="promo-btn" onclick="checkPromo()">Tekshirish</button>
+
+                <div class="admin-panel" id="adminPanel">
+                    <h3 style="color: #ef4444; margin-bottom: 10px; text-align: center;">👑 ADMIN PANEL</h3>
+                    <p style="font-size: 12px; color: #ccc; margin-bottom: 15px; text-align: center;">Pul qo'shish yoki ayirish:</p>
+                    
+                    <button class="admin-btn add" onclick="adminAddMoney(1000000)">+1,000,000 Tanga Qo'shish</button>
+                    <button class="admin-btn add" onclick="adminAddMoney(10000)">+10,000 Tanga Qo'shish</button>
+                    <button class="admin-btn" onclick="adminRemoveMoney(50000)">-50,000 Tanga Ayirish</button>
+                    <button class="admin-btn dark" onclick="openCodeModal()">💻 O'yin Kodini Ko'rish</button>
+
+                    <div style="margin-top: 20px; border-top: 1px solid #ef4444; padding-top: 15px;">
+                        <p style="font-size: 12px; color: #facc15; margin-bottom: 10px; text-align: center; font-weight: bold;">Admin kodini almashtirish</p>
+                        <input type="text" id="oldCodeInput" class="promo-input" placeholder="Eski kod..." style="margin-bottom: 8px; padding: 10px;">
+                        <input type="text" id="newCodeInput" class="promo-input" placeholder="Yangi kod..." style="margin-bottom: 8px; padding: 10px;">
+                        <button class="admin-btn blue" onclick="changeAdminCode()">Kodni O'zgartirish</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div> <!-- App container tugadi -->
+
+    <!-- ================= PASTKI MENYU (BODY ICHIDA, FIXED) ================= -->
+    <div class="bottom-nav">
+        <div class="nav-item active" onclick="switchTab('tap', this)">
+            <div class="nav-icon">👆</div> Bosish
+        </div>
+        <div class="nav-item" onclick="switchTab('mine', this)">
+            <div class="nav-icon">⛏️</div> Shaxta
+        </div>
+        <div class="nav-item" onclick="switchTab('friends', this)">
+            <div class="nav-icon">👥</div> Do'stlar
+        </div>
+        <div class="nav-item" onclick="switchTab('promo', this)">
+            <div class="nav-icon">🎁</div> Promo
+        </div>
+    </div>
+
+    <!-- Kodni ko'rish modal oynasi -->
+    <div class="code-modal" id="codeModal">
+        <div class="code-header">
+            <div class="code-title">root@hamster:~# source_code</div>
+            <button class="close-code-btn" onclick="closeCodeModal()">Yopish ✖</button>
+        </div>
+        <div class="code-content">
+            <pre id="codeText">Yuklanmoqda...</pre>
+        </div>
     </div>
 
     <script>
@@ -908,18 +899,14 @@
 
         // ================= TABLARNI ALMASHTIRISH =================
         function switchTab(tabName, element) {
-            // Hamma oynani yashirish
             document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-            // Hamma tugmadan active klassini olish
             document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
             
-            // Kerakli oynani ko'rsatish
             document.getElementById('view-' + tabName).classList.add('active');
-            // Bosilgan tugmani belgilash
             element.classList.add('active');
             
-            // Sahifani tepaga qaytarish
-            document.querySelector('.content-area').scrollTop = 0;
+            // Sahifani eng tepasiga qaytarish (scroll ni 0 ga tushirish)
+            window.scrollTo(0, 0);
         }
 
         // ================= PROMO VA ADMIN =================
